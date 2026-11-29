@@ -1,0 +1,69 @@
+
+// Christmas midnight in Philippine time (UTC+8)
+
+const christmas = new Date(
+  "2026-12-25T00:00:00+08:00"
+).getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const distance = christmas - now;
+
+  // When Christmas arrives
+
+  if (distance <= 0) {
+
+    document.getElementById("countdown").innerHTML = `
+      <h2 style="
+        grid-column: 1 / -1;
+        font-family: Fraunces, serif;
+        font-weight: normal;
+        font-size: 30px;
+      ">
+        Merry Christmas ♡
+      </h2>
+    `;
+
+    return;
+  }
+
+  // Calculate remaining time
+
+  const days = Math.floor(distance / 86400000);
+
+  const hours = Math.floor(
+    (distance / 3600000) % 24
+  );
+
+  const minutes = Math.floor(
+    (distance / 60000) % 60
+  );
+
+  const seconds = Math.floor(
+    (distance / 1000) % 60
+  );
+
+  // Display countdown
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+}
+
+// Initialize countdown
+
+updateCountdown();
+
+// Update every second
+
+setInterval(updateCountdown, 1000);

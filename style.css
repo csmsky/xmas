@@ -1,0 +1,277 @@
+
+:root {
+  --paper: #f6efe3;
+  --paper-light: #fffaf1;
+  --ink: #403b32;
+  --muted: #968675;
+  --red: #a85f55;
+  --green: #65745c;
+  --line: #e5d8c6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 35px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      #e7d9c7 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      #dce0d2 0%,
+      transparent 45%
+    ),
+    #eee6da;
+
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Background decorations */
+
+.decoration {
+  position: fixed;
+  pointer-events: none;
+  opacity: .55;
+  font-family: 'Caveat', cursive;
+  color: var(--green);
+  z-index: 0;
+}
+
+.decoration.one {
+  top: 8%;
+  left: 8%;
+  font-size: 42px;
+  transform: rotate(-15deg);
+}
+
+.decoration.two {
+  right: 8%;
+  bottom: 9%;
+  font-size: 38px;
+  transform: rotate(12deg);
+  color: var(--red);
+}
+
+/* Main paper */
+
+.page {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 540px;
+
+  padding: 14px;
+
+  background: #e9dece;
+  border: 1px solid #d9cbb8;
+  border-radius: 5px;
+
+  box-shadow: 0 20px 55px #493a3018;
+
+  transform: rotate(-.4deg);
+}
+
+.inner {
+  position: relative;
+  padding: 36px 25px 27px;
+
+  background: var(--paper);
+  border: 1px solid #dfd1bf;
+
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Header */
+
+.top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stamp {
+  display: inline-block;
+
+  border: 1px solid var(--red);
+  color: var(--red);
+
+  padding: 5px 9px;
+
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  letter-spacing: 0;
+
+  transform: rotate(-7deg);
+}
+
+/* Title */
+
+.ornament {
+  margin: 36px auto 18px;
+
+  font-size: 31px;
+  color: var(--red);
+
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(31px, 7vw, 43px);
+  font-weight: 400;
+  line-height: 1.18;
+
+  max-width: 390px;
+  margin: 0 auto 13px;
+}
+
+.subtitle {
+  max-width: 330px;
+  margin: auto;
+
+  color: var(--muted);
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+/* Divider */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 30px 0;
+
+  color: #b9a68e;
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Countdown */
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+
+  margin: 0 0 24px;
+}
+
+.time-box {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+
+  padding: 17px 4px 13px;
+  border-radius: 4px;
+
+  box-shadow: 2px 3px 0 #dfd3c3;
+}
+
+.number {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(27px, 6vw, 37px);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.unit {
+  margin-top: 6px;
+
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.date {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Personal message */
+
+.little-note {
+  margin: 25px auto 0;
+
+  max-width: 290px;
+
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  color: var(--green);
+  line-height: 1.35;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 34px;
+  padding-top: 17px;
+
+  border-top: 1px dashed var(--line);
+
+  color: #a18f7c;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 390px) {
+  .inner {
+    padding: 27px 15px 22px;
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .time-box {
+    padding: 14px 2px 11px;
+  }
+
+  .unit {
+    font-size: 7px;
+  }
+}
