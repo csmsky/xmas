@@ -20,8 +20,10 @@ body {
   padding: 35px 18px;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 0;
 
   background:
     radial-gradient(
@@ -41,7 +43,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Background decorations */
+/* BACKGROUND DECORATIONS */
 
 .decoration {
   position: fixed;
@@ -67,7 +69,7 @@ body {
   color: var(--red);
 }
 
-/* Main paper */
+/* MAIN COUNTDOWN PAPER */
 
 .page {
   position: relative;
@@ -98,7 +100,7 @@ body {
   overflow: hidden;
 }
 
-/* Header */
+/* HEADER */
 
 .top-line {
   display: flex;
@@ -126,7 +128,7 @@ body {
   transform: rotate(-7deg);
 }
 
-/* Title */
+/* TITLE */
 
 .ornament {
   margin: 36px auto 18px;
@@ -167,7 +169,7 @@ h1 {
   line-height: 1.35;
 }
 
-/* Divider */
+/* DIVIDER */
 
 .divider {
   display: flex;
@@ -188,7 +190,7 @@ h1 {
   background: var(--line);
 }
 
-/* Countdown */
+/* COUNTDOWN */
 
 .countdown {
   display: grid;
@@ -230,7 +232,7 @@ h1 {
   letter-spacing: 2px;
 }
 
-/* Personal message */
+/* PERSONAL MESSAGE */
 
 .little-note {
   margin: 25px auto 0;
@@ -243,7 +245,7 @@ h1 {
   line-height: 1.35;
 }
 
-/* Footer */
+/* FOOTER */
 
 .footer {
   margin-top: 34px;
@@ -256,9 +258,210 @@ h1 {
   font-size: 18px;
 }
 
-/* Mobile responsiveness */
+/* PART 1 SECTION */
 
-@media (max-width: 390px) {
+.part-one-section {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  min-height: 340px;
+
+  margin: 45px auto 60px;
+  padding: 35px 20px;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: #fffdf7;
+  border: 1px solid #e9dfd0;
+
+  text-align: center;
+}
+
+.part-one-content {
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.part-one-content h2 {
+  font-family: "Fraunces", serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.part-one-content p {
+  font-size: 12px;
+  color: #968779;
+}
+
+.part-one-label {
+  color: #a64e4e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.part-one-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 24px;
+
+  background: #a64e4e;
+  color: white;
+
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 12px;
+
+  transition: 0.2s ease;
+}
+
+.part-one-button:hover {
+  background: #874040;
+  transform: translateY(-2px);
+}
+
+/* LOCKED BLUR */
+
+.part-one-section.locked .part-one-content {
+  filter: blur(8px);
+  opacity: 0.65;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* PASSWORD OVERLAY */
+
+.part-one-lock {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(248, 243, 233, 0.25);
+
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.password-card {
+  width: 100%;
+  max-width: 310px;
+
+  padding: 22px;
+
+  background: rgba(255, 253, 247, 0.96);
+  border: 1px solid #e9dfd0;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 25px rgba(70, 50, 30, 0.08);
+}
+
+.lock-heart {
+  color: #a64e4e;
+  font-size: 28px;
+}
+
+.password-eyebrow {
+  color: #a64e4e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 8px 0;
+}
+
+.password-card h3 {
+  font-family: "Fraunces", serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 5px 0;
+  color: #453b32;
+}
+
+.password-card > p:not(.password-eyebrow):not(.password-error) {
+  color: #968779;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.password-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.password-card input {
+  width: 100%;
+  padding: 12px;
+
+  border: 1px solid #e9dfd0;
+  border-radius: 9px;
+
+  background: #fffdf7;
+  outline: none;
+
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.password-card input:focus {
+  border-color: #a64e4e;
+}
+
+.password-card button {
+  border: none;
+  padding: 12px;
+
+  border-radius: 30px;
+  background: #a64e4e;
+  color: white;
+
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.password-error {
+  display: none;
+  color: #a64e4e;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.password-error.show {
+  display: block;
+}
+
+/* UNLOCKED STATE */
+
+.part-one-section.unlocked .part-one-lock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.part-one-section.unlocked .part-one-content {
+  filter: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 25px 14px;
+  }
+
   .inner {
     padding: 27px 15px 22px;
   }
@@ -273,5 +476,15 @@ h1 {
 
   .unit {
     font-size: 7px;
+  }
+
+  .part-one-section {
+    margin: 35px auto 45px;
+    min-height: 340px;
+    padding: 28px 14px;
+  }
+
+  .password-card {
+    padding: 18px;
   }
 }

@@ -67,3 +67,38 @@ updateCountdown();
 // Update every second
 
 setInterval(updateCountdown, 1000);
+
+const bgMusic = document.getElementById("bgMusic");
+
+bgMusic.volume = 0.35;
+
+document.addEventListener("click", () => {
+    bgMusic.play().catch(() => {});
+}, { once: true });
+
+// PART 1 PASSWORD UNLOCK
+
+const partOne = document.getElementById("partOne");
+const passwordForm = document.getElementById("passwordForm");
+const passwordInput = document.getElementById("partOnePassword");
+const passwordError = document.getElementById("passwordError");
+
+// CHANGE THIS TO YOUR OWN PASSWORD
+const partOnePassword = "part1";
+
+partOne.classList.add("locked");
+
+passwordForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (passwordInput.value === partOnePassword) {
+        partOne.classList.remove("locked");
+        partOne.classList.add("unlocked");
+
+        passwordError.classList.remove("show");
+        passwordInput.value = "";
+    } else {
+        passwordError.classList.add("show");
+        passwordInput.value = "";
+    }
+});

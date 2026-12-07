@@ -8,20 +8,24 @@
 
   <title>A Little Christmas Countdown ♡</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <audio id="bgMusic" loop>
+    <source src="assets/xmas.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="decoration one">✳</div>
   <div class="decoration two">♡</div>
+
+  <!-- CHRISTMAS COUNTDOWN -->
 
   <main class="page">
 
@@ -41,8 +45,6 @@
       </p>
 
       <div class="divider">♡</div>
-
-      <!-- COUNTDOWN -->
 
       <div class="countdown" id="countdown">
 
@@ -86,7 +88,60 @@
 
   </main>
 
-  <!-- JavaScript -->
+  <!-- PART 1 - LOCKED SURPRISE -->
+
+  <section class="part-one-section locked" id="partOne">
+
+    <div class="part-one-content" id="partOneContent">
+
+      <p class="part-one-label">A LITTLE SOMETHING EXTRA</p>
+
+      <h2>Part 1 ♡</h2>
+
+      <p>Some little moments deserve a place of their own.</p>
+
+      <a href="memories.html" class="part-one-button">
+        Open Part 1 ♡
+      </a>
+
+    </div>
+
+    <div class="part-one-lock" id="partOneLock">
+
+      <div class="password-card">
+
+        <span class="lock-heart">♡</span>
+
+        <p class="password-eyebrow">A LITTLE SECRET</p>
+
+        <h3>Just for you.</h3>
+
+        <p>Enter the password to unlock this little surprise.</p>
+
+        <form id="passwordForm">
+
+          <input
+            type="password"
+            id="partOnePassword"
+            placeholder="Enter password..."
+            autocomplete="off"
+            required
+          >
+
+          <button type="submit">Unlock ♡</button>
+
+        </form>
+
+        <p id="passwordError" class="password-error">
+          Hmm, that's not quite right. Try again ♡
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
   <script src="script.js"></script>
 
 </body>

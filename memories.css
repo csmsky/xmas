@@ -1,0 +1,428 @@
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf7;
+    --red: #a64e4e;
+    --red-light: #f3dfdc;
+    --green: #536b55;
+    --ink: #453b32;
+    --muted: #968779;
+    --line: #e9dfd0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.page {
+    width: min(100% - 32px, 680px);
+    margin: auto;
+    padding: 35px 0 25px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.eyebrow,
+.calendar-label {
+    color: var(--red);
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.page-header h1 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(30px, 7vw, 43px);
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.page-header h1 span {
+    color: var(--red);
+}
+
+.intro {
+    max-width: 340px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.calendar-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(17px, 4vw, 28px);
+    box-shadow: 0 10px 30px rgba(83, 65, 42, 0.06);
+}
+
+.calendar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.calendar-label {
+    margin: 0 0 7px;
+}
+
+.calendar-top h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 25px;
+    margin: 0;
+}
+
+.month-controls {
+    display: flex;
+    gap: 7px;
+}
+
+.month-controls button,
+.photo-arrow {
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 50%;
+    width: 37px;
+    height: 37px;
+}
+
+.month-controls button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.weekdays {
+    margin-bottom: 10px;
+}
+
+.weekdays span {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 7px 0;
+}
+
+.day {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.day.empty {
+    pointer-events: none;
+}
+
+.day.has-memory {
+    background: var(--red-light);
+    color: var(--red);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.day.has-memory:hover {
+    border-color: var(--red);
+}
+
+.day.start-day {
+    background: #e9e0c9;
+    color: #80603c;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.day.milestone {
+    background: #e8c9a9;
+    color: #75482f;
+    border: 1px dashed #a36d4b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.day .heart {
+    font-size: 9px;
+    line-height: 1;
+}
+
+.day .special-mark {
+    font-size: 8px;
+    line-height: 1;
+}
+
+.legend {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 17px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.start-dot {
+    background: #e9e0c9;
+}
+
+.date-dot {
+    background: var(--red-light);
+}
+
+.milestone-dot {
+    background: #e8c9a9;
+}
+
+.page-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-family: "Caveat", cursive;
+    font-size: 19px;
+}
+
+/* POP-UP */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(42, 34, 27, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.memory-modal {
+    position: relative;
+    width: min(100%, 460px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 28px 20px 23px;
+    transform: translateY(15px) scale(0.98);
+    transition: transform 0.25s ease;
+    border: 1px solid var(--line);
+}
+
+.overlay.show .memory-modal {
+    transform: translateY(0) scale(1);
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: var(--cream);
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.memory-content {
+    text-align: center;
+}
+
+.memory-tag {
+    color: var(--red);
+    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.memory-content h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 27px;
+    margin: 9px 0;
+}
+
+.memory-caption {
+    color: var(--muted);
+    font-family: "Caveat", cursive;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 0 auto 20px;
+    max-width: 330px;
+}
+
+.photo-viewer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.photo-frame {
+    width: min(100%, 310px);
+    min-height: 220px;
+    background: #f1e9dc;
+    border: 9px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.09);
+    transform: rotate(-1deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    display: none;
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+}
+
+.photo-frame img.visible {
+    display: block;
+}
+
+.photo-placeholder {
+    padding: 35px 12px;
+    color: var(--muted);
+}
+
+.photo-placeholder span {
+    color: var(--red);
+    font-size: 30px;
+}
+
+.photo-placeholder p {
+    font-family: "Caveat", cursive;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.photo-placeholder small {
+    font-size: 9px;
+}
+
+.photo-arrow {
+    flex-shrink: 0;
+    font-size: 24px;
+    width: 32px;
+    height: 32px;
+}
+
+.photo-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.photo-counter {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+.memory-footer {
+    color: var(--red);
+    font-family: "Caveat", cursive;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+@media (max-width: 420px) {
+    .page {
+        width: min(100% - 20px, 680px);
+        padding-top: 22px;
+    }
+
+    .calendar-card {
+        padding: 15px 10px;
+    }
+
+    .weekdays,
+    .calendar-days {
+        gap: 3px;
+    }
+
+    .day {
+        border-radius: 8px;
+        font-size: 11px;
+    }
+
+    .legend {
+        gap: 9px;
+        font-size: 8px;
+    }
+
+    .memory-modal {
+        padding: 25px 12px 18px;
+    }
+
+    .photo-frame {
+        min-height: 190px;
+    }
+}
