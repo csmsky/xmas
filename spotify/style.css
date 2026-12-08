@@ -1,0 +1,702 @@
+
+:root {
+    --paper: #f3ead8;
+    --paper-dark: #e8dcc5;
+    --ink: #352c26;
+    --muted: #88796b;
+    --red: #914b45;
+    --green: #465b49;
+    --line: #d5c6ad;
+    --cream: #fffaf0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ded2bd;
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    padding: 30px 16px;
+}
+
+.listening-room {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 35px 48px;
+    background: var(--paper);
+    border: 1px solid #d2c2a8;
+    box-shadow: 0 15px 50px rgba(55, 42, 28, 0.12);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+    color: var(--red);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.topbar-label,
+.topbar-heart {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.intro {
+    text-align: center;
+    padding: 75px 20px 65px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.intro h1 {
+    margin-top: 18px;
+    font-family: "Fraunces", serif;
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.intro-text {
+    max-width: 410px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.record-section,
+.playlist-section,
+.spotify-section {
+    margin-bottom: 65px;
+}
+
+.record-player {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 35px 0;
+}
+
+.record-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+    background: #e8ddc9;
+    border: 1px solid var(--line);
+}
+
+.vinyl {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 210px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #252522 0px,
+            #252522 2px,
+            #33332f 3px,
+            #252522 4px,
+            #252522 7px
+        );
+    box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+.vinyl-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--cream);
+    text-align: center;
+    z-index: 1;
+}
+
+.vinyl-label-small {
+    font-size: 5px;
+    letter-spacing: 1px;
+}
+
+.vinyl-label-title {
+    margin-top: 4px;
+    font-family: "Fraunces", serif;
+    font-size: 15px;
+}
+
+.vinyl-label-heart {
+    margin-top: 2px;
+    font-size: 10px;
+}
+
+.vinyl-label img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.vinyl.spinning {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.player-info {
+    min-width: 0;
+    padding: 10px 0;
+}
+
+.now-playing-label {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.player-info h2 {
+    margin-top: 13px;
+    font-family: "Fraunces", serif;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.player-info > p:not(.now-playing-label):not(.song-note) {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.player-divider {
+    width: 45px;
+    height: 2px;
+    margin: 22px 0;
+    background: var(--red);
+}
+
+.song-note {
+    color: #716255;
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.selected-track-player {
+    margin-top: 5px;
+    padding: 20px;
+    background: #e8ddc9;
+    border: 1px solid var(--line);
+}
+
+.selected-track-player .eyebrow {
+    margin-bottom: 14px;
+}
+
+.selected-track-player iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.track-placeholder {
+    padding: 18px 10px;
+    color: var(--muted);
+    font-family: "Caveat", cursive;
+    font-size: 21px;
+    text-align: center;
+}
+
+.playlist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 25px 0 20px;
+}
+
+.playlist-heading h2 {
+    margin-top: 7px;
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.playlist-count {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.song-item:hover,
+.song-item.active {
+    background: rgba(145, 75, 69, 0.08);
+}
+
+.song-number {
+    width: 20px;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.song-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-details h3 {
+    font-family: "Fraunces", serif;
+    font-size: 17px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.song-details p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.song-arrow {
+    color: var(--red);
+    font-size: 17px;
+}
+
+.spotify-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: #e8ddc9;
+    border: 1px solid var(--line);
+}
+
+.spotify-card-text {
+    text-align: center;
+    padding: 5px 10px 22px;
+}
+
+.spotify-card-text h2 {
+    margin-top: 10px;
+    font-family: "Fraunces", serif;
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.spotify-card-text > p:last-child {
+    max-width: 350px;
+    margin: 10px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.spotify-embed iframe {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.final-track {
+    padding: 45px 20px;
+    background: #e8ddc9;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.final-record {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 105px;
+    height: 105px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #252522 0px,
+            #252522 2px,
+            #3b3933 3px,
+            #252522 4px,
+            #252522 7px
+        );
+    color: #f3ead8;
+    font-size: 23px;
+    box-shadow: 4px 7px 12px rgba(0, 0, 0, 0.2);
+}
+
+.final-track h2 {
+    font-family: "Fraunces", serif;
+    font-size: 34px;
+    font-weight: 400;
+}
+
+.final-track > p:not(.eyebrow) {
+    max-width: 350px;
+    margin: 12px auto 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.final-button {
+    padding: 12px 20px;
+    border: none;
+    background: var(--green);
+    color: white;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.final-button:hover {
+    background: #344638;
+}
+
+.final-message {
+    display: none;
+    margin: 25px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.final-message.show {
+    display: block;
+    animation: appear 0.5s ease;
+}
+
+.final-message h3 {
+    font-family: "Fraunces", serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.final-message p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    padding-top: 30px;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+footer span {
+    display: block;
+    margin-top: 8px;
+    color: var(--red);
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        background: var(--paper);
+    }
+
+    .listening-room {
+        padding: 22px 18px 30px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .topbar {
+        padding-bottom: 15px;
+    }
+
+    .topbar-label,
+    .topbar-heart {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .intro {
+        padding: 48px 5px 42px;
+    }
+
+    .intro h1 {
+        font-size: clamp(42px, 12vw, 54px);
+    }
+
+    .intro-text {
+        max-width: 330px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .section-heading {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        padding-bottom: 10px;
+    }
+
+    .record-section,
+    .playlist-section,
+    .spotify-section {
+        margin-bottom: 42px;
+    }
+
+    .record-player {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px 0;
+    }
+
+    .record-area {
+        min-height: 205px;
+    }
+
+    .vinyl {
+        width: 175px;
+        height: 175px;
+    }
+
+    .vinyl-label {
+        width: 76px;
+        height: 76px;
+    }
+
+    .player-info {
+        padding: 4px 3px 8px;
+    }
+
+    .now-playing-label {
+        font-size: 10px;
+    }
+
+    .player-info h2 {
+        margin-top: 9px;
+        font-size: 27px;
+    }
+
+    .player-info > p:not(.now-playing-label):not(.song-note) {
+        font-size: 13px;
+    }
+
+    .player-divider {
+        margin: 15px 0;
+    }
+
+    .song-note {
+        font-size: 23px;
+        line-height: 1.45;
+    }
+
+    .selected-track-player {
+        margin-top: 0;
+        padding: 14px;
+    }
+
+    .selected-track-player .eyebrow {
+        margin-bottom: 10px;
+        font-size: 9px;
+    }
+
+    .track-placeholder {
+        font-size: 21px;
+    }
+
+    .playlist-heading {
+        margin: 20px 0 12px;
+    }
+
+    .playlist-heading h2 {
+        font-size: 27px;
+    }
+
+    .song-item {
+        gap: 11px;
+        padding: 11px 8px;
+        min-height: 58px;
+    }
+
+    .song-number {
+        font-size: 11px;
+    }
+
+    .song-details h3 {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .song-details p {
+        margin-top: 3px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .song-arrow {
+        font-size: 16px;
+    }
+
+    .spotify-card {
+        margin-top: 18px;
+        padding: 15px;
+    }
+
+    .spotify-card-text {
+        padding: 5px 4px 17px;
+    }
+
+    .spotify-card-text h2 {
+        font-size: 26px;
+    }
+
+    .spotify-card-text > p:last-child {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .spotify-embed iframe {
+        min-height: 352px;
+    }
+
+    .final-track {
+        padding: 32px 16px;
+    }
+
+    .final-track h2 {
+        font-size: 30px;
+    }
+
+    .final-track > p:not(.eyebrow) {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .final-message h3 {
+        font-size: 22px;
+    }
+
+    .final-message p {
+        font-size: 23px;
+        line-height: 1.5;
+    }
+
+    footer {
+        padding-top: 24px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+    .listening-room {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .topbar-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .section-heading {
+        font-size: 7px;
+        letter-spacing: 0.9px;
+    }
+
+    .vinyl {
+        width: 160px;
+        height: 160px;
+    }
+
+    .record-area {
+        min-height: 190px;
+    }
+}

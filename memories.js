@@ -36,6 +36,10 @@ const memories = {
         title: "Late Night Date",
         caption: "Gym and coffee, even late at night."
     },
+    "2026-11-05": {
+        title: "Malamaya Break",
+        caption: "Absent worth doing. eme"
+    },
     "2026-11-17": {
         title: "A Special Day ♡",
         caption: "The day I officially became your suitor. A day I want to remember.",
