@@ -488,3 +488,191 @@ h1 {
     padding: 18px;
   }
 }
+
+
+
+/* PART 2 SECTION */
+
+.part-two-section {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 540px;
+    min-height: 340px;
+
+    margin: 0 auto 60px;
+    padding: 35px 20px;
+
+    background: #fffdf7;
+    border: 1px solid #e9dfd0;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(70, 50, 30, 0.06);
+
+    text-align: center;
+}
+
+.part-two-content {
+    width: 100%;
+    transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+/* TEXT STYLING */
+
+.part-two-content .part-one-label {
+    color: #a64e4e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.part-two-content h2 {
+    margin: 12px 0;
+    color: #453b32;
+
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.part-two-content > p:not(.part-one-label) {
+    max-width: 330px;
+    margin: 12px auto 24px;
+
+    color: #968779;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PASSWORD OVERLAY */
+
+.part-two-section .part-two-lock {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(248, 243, 233, 0.25);
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.part-two-section .password-card {
+    width: 100%;
+    max-width: 310px;
+
+    padding: 22px;
+
+    background: rgba(255, 253, 247, 0.96);
+    border: 1px solid #e9dfd0;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(70, 50, 30, 0.08);
+}
+
+/* PASSWORD INPUT */
+
+.part-two-lock input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #e9dfd0;
+    border-radius: 9px;
+
+    background: #fffdf7;
+    outline: none;
+
+    text-align: center;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.part-two-lock input:focus {
+    border-color: #a64e4e;
+}
+
+/* PASSWORD BUTTON */
+
+.part-two-lock button {
+    width: 100%;
+    border: none;
+    padding: 12px;
+
+    border-radius: 30px;
+    background: #a64e4e;
+    color: white;
+
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+
+    transition: 0.2s ease;
+}
+
+.part-two-lock button:hover {
+    background: #874040;
+    transform: translateY(-2px);
+}
+
+/* PASSWORD ERROR */
+
+.part-two-lock .password-error {
+    display: none;
+    color: #a64e4e;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.part-two-lock .password-error.show {
+    display: block;
+}
+
+/* LOCKED STATE */
+
+.part-two-section.locked .part-two-content {
+    filter: blur(8px);
+    opacity: 0.65;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* UNLOCKED STATE */
+
+.part-two-section.unlocked .part-two-lock {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.part-two-section.unlocked .part-two-content {
+    filter: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .part-two-section {
+        margin: 0 auto 45px;
+        min-height: 340px;
+        padding: 28px 14px;
+    }
+
+    .part-two-content h2 {
+        font-size: 26px;
+    }
+
+    .part-two-content > p:not(.part-one-label) {
+        font-size: 12px;
+    }
+
+    .part-two-section .password-card {
+        padding: 18px;
+    }
+}

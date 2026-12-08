@@ -102,3 +102,28 @@ passwordForm.addEventListener("submit", function (event) {
         passwordInput.value = "";
     }
 });
+
+
+
+/* PART 2 PASSWORD */
+
+const partTwo = document.getElementById("partTwo");
+const partTwoForm = document.getElementById("partTwoForm");
+const partTwoPassword = document.getElementById("partTwoPassword");
+const partTwoError = document.getElementById("partTwoError");
+
+const correctPartTwoPassword = "spott";
+
+partTwoForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (partTwoPassword.value === correctPartTwoPassword) {
+        partTwo.classList.remove("locked");
+        partTwo.classList.add("unlocked");
+        partTwoError.classList.remove("show");
+        partTwoPassword.value = "";
+    } else {
+        partTwoError.classList.add("show");
+        partTwoPassword.value = "";
+    }
+});
