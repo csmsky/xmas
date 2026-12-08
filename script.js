@@ -112,7 +112,7 @@ const partTwoForm = document.getElementById("partTwoForm");
 const partTwoPassword = document.getElementById("partTwoPassword");
 const partTwoError = document.getElementById("partTwoError");
 
-const correctPartTwoPassword = "spott";
+const correctPartTwoPassword = "ridleys";
 
 partTwoForm.addEventListener("submit", function(event) {
     event.preventDefault();

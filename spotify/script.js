@@ -135,19 +135,32 @@ function selectSong(index) {
 
 displaySongs();
 
-// FINAL TRACK
 
+
+/* FINAL TRACK */
 const revealFinal = document.getElementById("revealFinal");
 const finalMessage = document.getElementById("finalMessage");
+const finalSongAudio = document.getElementById("finalSongAudio");
+const finalRecord = document.querySelector(".final-record");
 
 revealFinal.addEventListener("click", () => {
     finalMessage.classList.add("show");
     revealFinal.textContent = "The last record ♡";
     revealFinal.disabled = true;
+
+    finalSongAudio.play().catch(() => {
+        // She can press play manually.
+    });
 });
 
-document.getElementById("finalSongTitle").textContent =
-    "Your Special Song";
+finalSongAudio.addEventListener("play", () => {
+    finalRecord.classList.add("playing");
+});
 
-document.getElementById("finalSongNote").textContent =
-    "Write a little message here to make this final song special. ♡";
+finalSongAudio.addEventListener("pause", () => {
+    finalRecord.classList.remove("playing");
+});
+
+finalSongAudio.addEventListener("ended", () => {
+    finalRecord.classList.remove("playing");
+});
