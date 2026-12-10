@@ -127,3 +127,38 @@ partTwoForm.addEventListener("submit", function(event) {
         partTwoPassword.value = "";
     }
 });
+
+/* =================================
+   PART 3 PASSWORD
+================================= */
+
+const partThreeCorrectPassword = "flowers";
+
+const partThreeForm = document.getElementById("partThreeForm");
+const partThreePassword = document.getElementById("partThreePassword");
+const partThree = document.getElementById("partThree");
+const partThreeContent = document.getElementById("partThreeContent");
+const partThreeLock = document.getElementById("partThreeLock");
+const partThreeError = document.getElementById("partThreeError");
+
+partThreeForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (partThreePassword.value === partThreeCorrectPassword) {
+
+        partThree.classList.remove("locked");
+
+        partThreeLock.style.display = "none";
+        partThreeContent.style.display = "block";
+
+        partThreePassword.value = "";
+
+    } else {
+
+        partThreeError.style.display = "block";
+        partThreePassword.value = "";
+
+    }
+
+});

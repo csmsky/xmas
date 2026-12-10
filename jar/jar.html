@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jar Full of Little Things ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="jar-page">
+
+        <a href="../index.html" class="back-link">← back to the surprises</a>
+
+        <section class="intro">
+            <p class="eyebrow">LITTLE KEEPSAKE</p>
+
+            <h1>Jar Full of<br>Aimee Things <span>♡</span></h1>
+
+            <p class="intro-text">
+                Some of the many things I admire about you, 
+                written down on little notes and kept in a jar for you to open 
+                whenever you want.
+            </p>
+        </section>
+
+        <section class="jar-section">
+
+            <p class="jar-instruction" id="jarInstruction">
+                Tap the jar to pick a little note ♡
+            </p>
+
+            <button class="jar-button" id="jarButton" aria-label="Pick a note from the jar">
+
+                <div class="jar-lid"></div>
+                <div class="jar-neck"></div>
+
+                <div class="jar-glass">
+                    <div class="jar-shine"></div>
+
+                    <div class="jar-paper paper-one">♡</div>
+                    <div class="jar-paper paper-two">♡</div>
+                    <div class="jar-paper paper-three">♡</div>
+                    <div class="jar-paper paper-four">♡</div>
+                    <div class="jar-paper paper-five">♡</div>
+                    <div class="jar-paper paper-six">♡</div>
+
+                    <div class="jar-label">
+                        <span>little things</span>
+                        <strong>for you</strong>
+                        <small>♡</small>
+                    </div>
+                </div>
+
+                <div class="jar-base"></div>
+
+            </button>
+
+            <p class="note-counter" id="noteCounter">
+                0 little notes opened
+            </p>
+
+        </section>
+
+        <!-- TEMPORARY COLLECTION -->
+        <section class="collected-section" id="collectedSection" hidden>
+
+            <p class="eyebrow">YOUR LITTLE COLLECTION</p>
+
+            <h2>Little things to keep ♡</h2>
+
+            <p class="collection-description">
+                Every note you've opened, gathered here for you.
+            </p>
+
+            <div class="collected-notes" id="collectedNotes"></div>
+
+        </section>
+
+        <!-- NOTE OVERLAY -->
+        <section class="note-overlay" id="noteArea" hidden>
+
+            <div class="unfolding-note" id="floatingNote">
+
+                <div class="folded-paper" id="foldedPaper">
+                    <span>♡</span>
+                </div>
+
+                <div class="opened-paper">
+
+                    <p class="note-eyebrow">A LITTLE NOTE FOR YOU ♡</p>
+
+                    <p class="note-number" id="noteNumber">NO. 01</p>
+
+                    <p class="note-text" id="noteText"></p>
+
+                    <span class="note-heart">♡</span>
+
+                    <p class="close-hint">Tap outside to close ♡</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL MESSAGE -->
+        <section class="final-note" id="finalNote" hidden>
+
+            <p class="eyebrow">ONE LAST LITTLE THING</p>
+
+            <h2>That's not all, you know. ♡</h2>
+
+            <p>
+                Even after all these little notes,
+                there will always be more things to appreciate about you.
+            </p>
+
+            <p class="final-handwritten">
+                Take care while you're away, okay? Hehe.
+            </p>
+
+        </section>
+
+        <!-- REVEAL EVERYTHING -->
+        <section class="reveal-section">
+
+            <p class="reveal-description">
+                Or, if you'd like to read them all at once ♡
+            </p>
+
+            <button class="reveal-button" id="revealAllButton">
+                Reveal all the little things ♡
+            </button>
+
+            <div class="all-notes-section" id="allNotesSection" hidden>
+
+                <p class="eyebrow">A JAR FULL OF EVERYTHING</p>
+
+                <h2>All the little things ♡</h2>
+
+                <div class="all-notes-list" id="allNotesList"></div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            made with a little extra thought ♡
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

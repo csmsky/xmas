@@ -1,0 +1,699 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f1e7;
+    color: #51423b;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    padding: 30px 18px;
+}
+
+.jar-page {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    color: #8e6c61;
+    text-decoration: none;
+    font-size: 12px;
+    margin-bottom: 45px;
+}
+
+.intro {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #a46c66;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(36px, 9vw, 49px);
+    font-weight: 500;
+    line-height: 1.12;
+    color: #654d46;
+}
+
+h1 span {
+    color: #b87878;
+}
+
+.intro-text {
+    max-width: 350px;
+    margin: 18px auto 0;
+    color: #89776d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.jar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.jar-instruction {
+    color: #9b7770;
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.jar-button {
+    position: relative;
+    display: block;
+    width: 220px;
+    height: 270px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.jar-button:hover {
+    transform: translateY(-5px) rotate(-2deg);
+}
+
+.jar-button:active {
+    transform: scale(0.96);
+}
+
+.jar-lid {
+    position: absolute;
+    z-index: 4;
+    top: 8px;
+    left: 69px;
+    width: 82px;
+    height: 22px;
+    background: #b77e72;
+    border: 3px solid #99685f;
+    border-radius: 7px 7px 4px 4px;
+    box-shadow: 0 4px 0 #875d55;
+}
+
+.jar-neck {
+    position: absolute;
+    z-index: 2;
+    top: 27px;
+    left: 77px;
+    width: 66px;
+    height: 34px;
+    background: rgba(235, 216, 193, 0.75);
+    border: 3px solid #d2bba5;
+    border-bottom: none;
+}
+
+.jar-glass {
+    position: absolute;
+    top: 48px;
+    left: 27px;
+    width: 166px;
+    height: 195px;
+    overflow: hidden;
+    border: 4px solid #d2bba5;
+    border-radius: 28px 28px 39px 39px;
+    background: linear-gradient(
+        110deg,
+        rgba(255,255,255,0.75),
+        rgba(245,225,207,0.55) 45%,
+        rgba(255,255,255,0.7)
+    );
+    box-shadow:
+        inset 5px 0 10px rgba(255,255,255,0.7),
+        inset -5px 0 12px rgba(181,145,119,0.12),
+        0 12px 22px rgba(110,79,62,0.12);
+}
+
+.jar-shine {
+    position: absolute;
+    top: 18px;
+    left: 12px;
+    width: 9px;
+    height: 115px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.65);
+    transform: rotate(3deg);
+}
+
+.jar-paper {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 38px;
+    border-radius: 5px;
+    background: #f3d8d1;
+    color: #b87979;
+    font-size: 20px;
+    box-shadow: 0 2px 5px rgba(100,60,50,0.1);
+}
+
+.paper-one {
+    left: 18px;
+    bottom: 25px;
+    transform: rotate(-15deg);
+}
+
+.paper-two {
+    left: 65px;
+    bottom: 20px;
+    background: #f5e6c9;
+    transform: rotate(12deg);
+}
+
+.paper-three {
+    right: 13px;
+    bottom: 33px;
+    transform: rotate(20deg);
+}
+
+.paper-four {
+    left: 12px;
+    bottom: 75px;
+    background: #f5e6c9;
+    transform: rotate(15deg);
+}
+
+.paper-five {
+    right: 15px;
+    bottom: 90px;
+    transform: rotate(-12deg);
+}
+
+.paper-six {
+    left: 59px;
+    bottom: 67px;
+    background: #e9c5c1;
+    transform: rotate(-5deg);
+}
+
+.jar-label {
+    position: absolute;
+    z-index: 2;
+    top: 75px;
+    left: 31px;
+    width: 96px;
+    height: 67px;
+    padding: 8px 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fffaf0;
+    border: 1px solid #e8d9c6;
+    box-shadow: 0 3px 8px rgba(100,70,50,0.1);
+    transform: rotate(-2deg);
+    color: #8e625d;
+}
+
+.jar-label span {
+    font-family: "Caveat", cursive;
+    font-size: 15px;
+}
+
+.jar-label strong {
+    font-family: "Fraunces", serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.jar-label small {
+    font-size: 11px;
+}
+
+.jar-base {
+    position: absolute;
+    bottom: 15px;
+    left: 40px;
+    width: 140px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(125,91,72,0.12);
+}
+
+.note-counter {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #a18b7e;
+}
+
+.note-area {
+    margin: 35px auto 0;
+    animation: noteAppear 0.45s ease;
+}
+
+.note-card {
+    position: relative;
+    padding: 28px 23px;
+    background: #fffdf7;
+    border: 1px solid #e9dfd0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(100,70,50,0.07);
+}
+
+.note-eyebrow {
+    color: #b17b75;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.note-number {
+    margin-top: 13px;
+    color: #b8a69a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.note-text {
+    margin: 18px auto;
+    color: #71564e;
+    font-family: "Caveat", cursive;
+    font-size: 27px;
+    line-height: 1.4;
+}
+
+.note-heart {
+    display: block;
+    color: #bc8580;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.next-note-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #a65f5c;
+    color: #fffaf5;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.next-note-button:hover {
+    background: #8e4f4c;
+}
+
+.final-note {
+    margin: 40px auto 0;
+    padding: 30px 23px;
+    background: #fdf8ef;
+    border: 1px solid #e9dfd0;
+    border-radius: 14px;
+    animation: noteAppear 0.5s ease;
+}
+
+.final-note h2 {
+    color: #654d46;
+    font-family: "Fraunces", serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.final-note > p:not(.eyebrow) {
+    color: #89776d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.final-handwritten {
+    margin-top: 20px;
+    font-family: "Caveat", cursive;
+    font-size: 24px !important;
+    color: #a46c66 !important;
+}
+
+footer {
+    margin-top: 55px;
+    color: #b09b8e;
+    font-family: "Caveat", cursive;
+    font-size: 19px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes noteAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 22px 17px;
+    }
+
+    .back-link {
+        margin-bottom: 35px;
+    }
+
+    .intro {
+        margin-bottom: 28px;
+    }
+
+    .jar-button {
+        transform: scale(0.95);
+        margin: -5px 0;
+    }
+
+    .jar-button:hover {
+        transform: scale(0.95);
+    }
+
+    .note-card {
+        padding: 25px 19px;
+    }
+
+    .note-text {
+        font-size: 25px;
+    }
+}
+
+
+/* NOTE ANIMATION */
+
+.note-area {
+    perspective: 1000px;
+}
+
+.floating-note {
+    animation: noteFloatOut 0.9s cubic-bezier(.2,.8,.3,1) both;
+}
+
+.note-card {
+    transform-origin: top center;
+    animation: noteUnfold 0.8s ease 0.35s both;
+}
+
+@keyframes noteFloatOut {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.45) rotate(8deg);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.04) rotate(-3deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes noteUnfold {
+    0% {
+        opacity: 0;
+        transform: rotateX(-70deg) scaleY(0.3);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateX(0) scaleY(1);
+    }
+}
+
+
+/* FULL SCREEN NOTE TRANSFORMATION */
+
+.note-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(55, 43, 36, 0.48);
+    perspective: 1200px;
+}
+
+.note-overlay[hidden] {
+    display: none;
+}
+
+.unfolding-note {
+    position: relative;
+    width: min(100%, 390px);
+    transform-origin: center;
+    animation: paperGrow 1s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.folded-paper {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5dfd4;
+    color: #b87979;
+    border: 1px solid #e2c5b5;
+    border-radius: 3px;
+    font-size: 18px;
+    transform: translate(-50%, -50%);
+    animation: foldedDisappear 0.45s ease 0.8s forwards;
+}
+
+.opened-paper {
+    padding: 38px 25px;
+    min-height: 300px;
+    background: #fffdf7;
+    border: 1px solid #e9dfd0;
+    border-radius: 4px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.2);
+    text-align: center;
+    opacity: 0;
+    transform: rotateX(85deg);
+    transform-origin: top center;
+    animation: letterOpen 0.65s ease 0.85s forwards;
+}
+
+@keyframes paperGrow {
+    0% {
+        transform: translateY(100px) scale(0.08) rotate(12deg);
+        opacity: 0;
+    }
+
+    45% {
+        opacity: 1;
+        transform: translateY(-40px) scale(0.35) rotate(-5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes foldedDisappear {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+}
+
+@keyframes letterOpen {
+    to {
+        opacity: 1;
+        transform: rotateX(0);
+    }
+}
+
+.note-text {
+    font-family: "Caveat", cursive;
+    font-size: 27px;
+    line-height: 1.5;
+    color: #71564e;
+    margin: 25px auto;
+}
+
+.next-note-button {
+    margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+    .opened-paper {
+        padding: 32px 20px;
+        min-height: 280px;
+    }
+
+    .note-text {
+        font-size: 25px;
+    }
+}
+
+
+/* COLLECTED NOTES */
+
+.collected-section {
+    margin: 45px auto 0;
+    padding: 28px 18px;
+    background: #fdf8ef;
+    border: 1px solid #e9dfd0;
+    border-radius: 15px;
+    animation: noteAppear 0.5s ease;
+}
+
+.collected-section h2 {
+    font-family: "Fraunces", serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #654d46;
+}
+
+.collection-description {
+    margin: 12px auto 22px;
+    color: #89776d;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.collected-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.collected-note-card {
+    padding: 18px;
+    background: #fffdf7;
+    border: 1px solid #eee2d3;
+    border-radius: 9px;
+    text-align: left;
+}
+
+.collected-note-number {
+    margin-bottom: 9px;
+    color: #b8a69a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.collected-note-text {
+    color: #71564e;
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.close-hint {
+    margin-top: 18px;
+    color: #b09b8e;
+    font-family: "Caveat", cursive;
+    font-size: 17px;
+}
+
+@media (max-width: 480px) {
+    .collected-section {
+        padding: 25px 15px;
+    }
+
+    .collected-note-card {
+        padding: 16px;
+    }
+
+    .collected-note-text {
+        font-size: 22px;
+    }
+}
+
+/* REVEAL ALL SECTION */
+
+.reveal-section {
+    margin: 45px auto 0;
+    padding: 25px 18px;
+    text-align: center;
+}
+
+.reveal-description {
+    margin-bottom: 15px;
+    color: #9b8175;
+    font-family: "Caveat", cursive;
+    font-size: 21px;
+}
+
+.reveal-button {
+    padding: 13px 23px;
+    border: 1px solid #cba99a;
+    border-radius: 30px;
+    background: #fffaf2;
+    color: #95665f;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.reveal-button:hover {
+    background: #f1e3d8;
+    transform: translateY(-2px);
+}
+
+.all-notes-section {
+    margin-top: 30px;
+    padding: 28px 18px;
+    background: #fdf8ef;
+    border: 1px solid #e9dfd0;
+    border-radius: 15px;
+    animation: noteAppear 0.5s ease;
+}
+
+.all-notes-section h2 {
+    margin-bottom: 22px;
+    color: #654d46;
+    font-family: "Fraunces", serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.all-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.all-notes-list .collected-note-card {
+    background: #fffdf7;
+}
+
+@media (max-width: 480px) {
+    .reveal-section {
+        padding: 22px 10px;
+    }
+
+    .all-notes-section {
+        padding: 25px 15px;
+    }
+}
