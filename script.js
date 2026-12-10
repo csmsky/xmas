@@ -132,33 +132,28 @@ partTwoForm.addEventListener("submit", function(event) {
    PART 3 PASSWORD
 ================================= */
 
-const partThreeCorrectPassword = "flowers";
-
+const partThree = document.getElementById("partThree");
 const partThreeForm = document.getElementById("partThreeForm");
 const partThreePassword = document.getElementById("partThreePassword");
-const partThree = document.getElementById("partThree");
-const partThreeContent = document.getElementById("partThreeContent");
-const partThreeLock = document.getElementById("partThreeLock");
 const partThreeError = document.getElementById("partThreeError");
 
-partThreeForm.addEventListener("submit", function(event) {
+const correctPartThreePassword = "flowers";
 
+partThreeForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (partThreePassword.value === partThreeCorrectPassword) {
+    if (partThreePassword.value === correctPartThreePassword) {
 
         partThree.classList.remove("locked");
+        partThree.classList.add("unlocked");
 
-        partThreeLock.style.display = "none";
-        partThreeContent.style.display = "block";
-
+        partThreeError.classList.remove("show");
         partThreePassword.value = "";
 
     } else {
 
-        partThreeError.style.display = "block";
+        partThreeError.classList.add("show");
         partThreePassword.value = "";
 
     }
-
 });
