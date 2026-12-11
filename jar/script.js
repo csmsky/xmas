@@ -3,31 +3,45 @@
 ================================= */
 
 const notes = [
-    "I like how your smile can make an ordinary day feel a little brighter. ♡",
+    "I likee yourr smileeee.",
 
-    "I love hearing you talk about the things you're excited about.",
+    "I lovee when you talkk about things na excitedd or passionate aboutt.",
 
-    "I appreciate the little efforts you make, even the ones you probably think go unnoticed.",
+    "I like that I always got to learn something new aboutt youuu.",
 
-    "I like how there's always something new for me to learn about you.",
+    "I reallyyy lovee seeing youu laugh or just happyy lang in general.",
 
-    "I think your laugh is one of the loveliest sounds.",
+    "I appreciate how positivee youu aree.",
 
-    "I appreciate how thoughtful you can be toward the people around you.",
+    "I like spending time with you, hours felt likee minutess HASAHAHAHA.",
 
-    "I like spending time with you, even when we're not doing anything particularly special.",
+    "I loveee listeningg to youu kaya tell meee everythingg you wantt to shareee.",
 
-    "I love the little stories you share with me. I always enjoy listening.",
+    "I love that youu always show up for yourselff.",
 
-    "I admire how you keep showing up and putting effort into the things that matter to you.",
+    "I'm glad na I get to know youu more and more everydayy.",
 
-    "I like your little quirks. They make you even more you.",
+    "I appreciate na we aree making our own little memories togetherr, one momentt at a time.",
 
-    "I'm glad I get to know you beyond the things everyone else gets to see.",
+    "I just love you more when you're youu.",
 
-    "I appreciate that we're making our own little memories, one day at a time.",
+    "I like it that somehow, we are getting comfortable with each other.",
 
-    "I like you."
+    "I lovee how good of an energy youu aree.",
+
+    "I appreciatee rin na you are willing to listen and communicate things espcially with mee :>",
+
+    "You made me realize things about me thatt I didn't knoww, and I will always be grateful for thatt.",
+
+    "I appreciatee how you make efforts to understand things, even when they're not always easyyy.",
+
+    "Thankk youu for allowing mee to knoww your different sides.",
+
+    "I really hopee you're the target my arrow was destinedd forr.",
+
+    "Continuee being the best version of yourself, andd heree langg mee to supportt youuu.",
+
+    "my Aphrodite :P"
 
     // ADD MORE NOTES BELOW
     // Just add a comma after the previous note and write another message.
@@ -77,6 +91,7 @@ function shuffleNotes() {
 
 let noteOrder = shuffleNotes();
 let openedNotes = [];
+let hasRevealedAll = false;
 
 
 /* =================================
@@ -113,7 +128,8 @@ function updateCollection() {
     noteCounter.textContent =
         `${openedCount} of ${totalNotes} little notes opened`;
 
-    collectedSection.hidden = openedCount === 0;
+    collectedSection.hidden =
+        openedCount === 0 || hasRevealedAll;
 
     finalNote.hidden = openedCount < totalNotes;
 }
@@ -144,6 +160,8 @@ function restartNoteAnimation() {
 ================================= */
 
 function openNote() {
+
+    if (hasRevealedAll) return;
 
     if (!noteArea.hidden) return;
 
@@ -232,6 +250,21 @@ document.addEventListener("keydown", function(event) {
 
 function revealAllNotes() {
 
+    hasRevealedAll = true;
+
+    // Close any currently open note
+    noteArea.hidden = true;
+
+    // Mark every note as opened
+    openedNotes = notes.map((_, index) => index);
+
+    // Update counter and reveal final note
+    updateCollection();
+
+    // Hide temporary collection to prevent duplicates
+    collectedSection.hidden = true;
+
+    // Build all notes in original order
     allNotesList.innerHTML = "";
 
     notes.forEach((note, index) => {
@@ -258,11 +291,19 @@ function revealAllNotes() {
 
     revealAllButton.textContent = "Hide the little things ♡";
 
+    jarInstruction.textContent =
+        "You've opened them all. Enjoy every little thing ♡";
+
     allNotesSection.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 }
+
+
+/* =================================
+   REVEAL ALL BUTTON
+================================= */
 
 revealAllButton.addEventListener("click", function() {
 
@@ -273,6 +314,7 @@ revealAllButton.addEventListener("click", function() {
     } else {
 
         allNotesSection.hidden = true;
+
         revealAllButton.textContent =
             "Reveal all the little things ♡";
 
