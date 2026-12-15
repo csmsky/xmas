@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f1e7">
+    <meta name="theme-color" content="#f6eee3">
 
     <title>A Little Photobooth ♡</title>
 
@@ -21,103 +21,164 @@
     <main class="photobooth-container">
 
         <header class="page-header">
-            <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
-
+            <p class="eyebrow">A LITTLE PLACE FOR TWO</p>
             <h1>A Little Photobooth ♡</h1>
-
-            <p class="subtitle">
-                A few little moments, just for keeps.
-            </p>
+            <p class="subtitle">Four little moments, one little strip.</p>
         </header>
-
 
         <section class="camera-section">
 
             <div class="camera-frame">
 
-                <video id="camera" autoplay playsinline muted></video>
+                <video
+                    id="camera"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
 
                 <div class="camera-placeholder" id="cameraPlaceholder">
                     <span>♡</span>
-                    <p>Your camera will appear here.</p>
+                    <p>Your little photobooth awaits.</p>
                 </div>
-
-                <div class="countdown" id="countdown" hidden></div>
 
                 <div class="flash" id="flash"></div>
 
             </div>
 
             <p class="camera-status" id="cameraStatus">
-                Allow camera access to get started.
+                Start the camera to begin ♡
             </p>
 
             <div class="camera-controls">
 
-                <button id="startCamera" class="primary-button">
-                    Turn on Camera ♡
+                <button class="primary-button" id="startCamera">
+                    Start Camera ♡
                 </button>
 
-                <button id="switchCamera" class="secondary-button" disabled>
-                    Switch Camera
+                <div class="camera-options">
+
+                    <div class="zoom-selector">
+                        <button class="zoom-button active" id="zoom05" disabled>
+                            0.5x
+                        </button>
+
+                        <button class="zoom-button" id="zoom1" disabled>
+                            1x
+                        </button>
+                    </div>
+
+                    <button class="secondary-button switch-button" id="switchCamera" disabled>
+                        <span>↻</span> Flip Camera
+                    </button>
+
+                </div>
+
+                <button class="capture-button" id="takePhotos" disabled>
+                    <span class="capture-icon">●</span>
+                    <span id="captureButtonText">Take Photo 1 of 4</span>
                 </button>
+
+                <p class="capture-hint" id="captureHint">
+                    Take your time. Press whenever you're ready.
+                </p>
+
+                <div class="progress-container">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <p id="progressText">0 of 4 photos taken</p>
+                </div>
 
             </div>
 
         </section>
 
 
-        <section class="capture-section">
+        <!-- PRINTING AREA -->
 
-            <div class="section-heading">
-                <p class="eyebrow">READY, SET, SMILE</p>
-                <h2>Let's take some pictures!</h2>
+        <section class="printing-section" id="printingSection" hidden>
+
+            <div class="printer-heading">
+                <p class="eyebrow">YOUR LITTLE MEMORIES</p>
+                <h2>Developing your photos...</h2>
+                <p id="printingStatus">Preparing your little strip ♡</p>
             </div>
 
-            <p class="instruction">
-                We'll take four pictures with a little countdown before each one.
+            <div class="printer">
+
+                <div class="printer-top">
+                    <div class="printer-brand">LITTLE MOMENTS</div>
+                    <div class="printer-light" id="printerLight"></div>
+                </div>
+
+                <div class="printer-slot">
+                    <div class="printer-slot-inner"></div>
+                </div>
+
+                <div class="printer-paper-area">
+
+                    <div class="printed-paper" id="printedPaper">
+
+                        <canvas id="photoStrip"></canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="printer-bottom">
+                    <span>♡</span>
+                    <span>PHOTO MEMORY MACHINE</span>
+                    <span>♡</span>
+                </div>
+
+            </div>
+
+            <p class="printing-caption" id="printingCaption">
+                Just a little more...
             </p>
 
-            <button id="takePhotos" class="primary-button" disabled>
-                Start Photobooth ♡
-            </button>
-
         </section>
 
+
+        <!-- FINISHED PHOTO STRIP -->
 
         <section class="result-section" id="resultSection" hidden>
 
             <div class="section-heading">
-                <p class="eyebrow">YOUR LITTLE SOUVENIR</p>
-                <h2>Look at these! ♡</h2>
+                <p class="eyebrow">FRESHLY PRINTED</p>
+                <h2>Your little memories ♡</h2>
+                <p class="instruction">
+                    A little keepsake from a little moment together.
+                </p>
             </div>
 
             <div class="photo-strip-wrapper">
-                <canvas id="photoStrip"></canvas>
+                <canvas id="photoStripPreview"></canvas>
             </div>
 
             <div class="result-controls">
 
-                <button id="downloadPhoto" class="primary-button">
-                    Save to Phone ↓
+                <button class="primary-button" id="downloadPhoto">
+                    Download Photo Strip ↓
                 </button>
 
-                <button id="retakePhotos" class="secondary-button">
-                    Take Another Set
+                <button class="secondary-button" id="retakePhotos">
+                    Take Another Set ♡
                 </button>
 
             </div>
 
             <p class="save-note">
-                Your photos aren't uploaded or permanently stored.
-                Save your photo strip before refreshing!
+                Your photos stay on this device. Refreshing the page resets your session.
             </p>
 
         </section>
 
 
         <footer>
-            <p>Made with a little love ♡</p>
+            Made for a little memory ♡
         </footer>
 
     </main>

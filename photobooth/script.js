@@ -5,37 +5,92 @@ const cameraStatus = document.getElementById("cameraStatus");
 
 const startCameraButton = document.getElementById("startCamera");
 const switchCameraButton = document.getElementById("switchCamera");
-const takePhotosButton = document.getElementById("takePhotos");
 
-const countdown = document.getElementById("countdown");
+const zoom05Button = document.getElementById("zoom05");
+const zoom1Button = document.getElementById("zoom1");
+
+const takePhotosButton = document.getElementById("takePhotos");
+const captureButtonText = document.getElementById("captureButtonText");
+
 const flash = document.getElementById("flash");
 
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+const printingSection = document.getElementById("printingSection");
+const printerLight = document.getElementById("printerLight");
+const printingStatus = document.getElementById("printingStatus");
+const printingCaption = document.getElementById("printingCaption");
+
 const resultSection = document.getElementById("resultSection");
+
 const photoStrip = document.getElementById("photoStrip");
+const photoStripPreview = document.getElementById("photoStripPreview");
 
 const downloadButton = document.getElementById("downloadPhoto");
 const retakeButton = document.getElementById("retakePhotos");
 
 let cameraStream = null;
-let facingMode = "user";
+let facingMode = "environment";
+let selectedZoom = "0.5";
 let capturedPhotos = [];
-let isTakingPhotos = false;
+let isPrinting = false;
+let isCapturing = false;
+let usingFallbackCamera = false;
 
 
-// WAIT FUNCTION
+// HELPERS
 
 function wait(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 
-// START CAMERA
+// CAMERA DEVICE DISCOVERY
+
+async function findUltraWideCamera() {
+
+    try {
+
+        const devices = await navigator.mediaDevices.enumerateDevices();
+
+        const cameras = devices.filter(device =>
+            device.kind === "videoinput"
+        );
+
+        const ultraWide = cameras.find(device => {
+
+            const label = device.label.toLowerCase();
+
+            return (
+                label.includes("ultra wide") ||
+                label.includes("ultrawide") ||
+                label.includes("0.5") ||
+                label.includes("0,5")
+            );
+
+        });
+
+        return ultraWide || null;
+
+    } catch (error) {
+
+        console.warn("Could not inspect camera devices:", error);
+
+        return null;
+    }
+}
+
+
+// OPEN CAMERA
 
 async function startCamera() {
 
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (!navigator.mediaDevices?.getUserMedia) {
+
         cameraStatus.textContent =
-            "Camera access isn't available. Please open this page using HTTPS in a supported browser.";
+            "Camera access needs HTTPS and a supported browser.";
+
         return;
     }
 
@@ -45,30 +100,110 @@ async function startCamera() {
     try {
 
         if (cameraStream) {
+
             cameraStream.getTracks().forEach(track => track.stop());
+
+            cameraStream = null;
         }
 
-        cameraStream = await navigator.mediaDevices.getUserMedia({
+        let constraints = {
             audio: false,
             video: {
                 facingMode: { ideal: facingMode },
                 width: { ideal: 1280 },
                 height: { ideal: 960 }
             }
-        });
+        };
+
+        usingFallbackCamera = false;
+
+        // Try selecting the ultrawide camera when requested.
+
+        if (facingMode === "environment" && selectedZoom === "0.5") {
+
+            const ultraWide = await findUltraWideCamera();
+
+            if (ultraWide) {
+
+                constraints.video = {
+                    deviceId: { exact: ultraWide.deviceId },
+                    width: { ideal: 1280 },
+                    height: { ideal: 960 }
+                };
+
+            } else {
+
+                usingFallbackCamera = true;
+
+            }
+        }
+
+        try {
+
+            cameraStream = await navigator.mediaDevices.getUserMedia(
+                constraints
+            );
+
+        } catch (error) {
+
+            // Fall back to the regular camera if ultrawide selection fails.
+
+            if (selectedZoom === "0.5" && facingMode === "environment") {
+
+                usingFallbackCamera = true;
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    audio: false,
+                    video: {
+                        facingMode: { ideal: "environment" },
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
+                    }
+                });
+
+            } else {
+
+                throw error;
+            }
+        }
 
         camera.srcObject = cameraStream;
 
         await camera.play();
 
         camera.style.display = "block";
+
+        camera.classList.toggle(
+            "front-camera",
+            facingMode === "user"
+        );
+
         cameraPlaceholder.hidden = true;
 
-        cameraStatus.textContent = "Camera is ready! Smileee ♡";
-
-        startCameraButton.textContent = "Camera Ready ♡";
         switchCameraButton.disabled = false;
         takePhotosButton.disabled = false;
+
+        zoom05Button.disabled = facingMode === "user";
+        zoom1Button.disabled = facingMode === "user";
+
+        updateZoomButtons();
+
+        startCameraButton.textContent = "Camera Ready ♡";
+
+        if (usingFallbackCamera) {
+
+            cameraStatus.textContent =
+                "Your phone doesn't expose its 0.5x lens here, so the regular camera is being used.";
+
+        } else {
+
+            cameraStatus.textContent =
+                facingMode === "user"
+                    ? "Front camera ready! ♡"
+                    : selectedZoom === "0.5"
+                        ? "0.5x camera ready! ♡"
+                        : "1x camera ready! ♡";
+        }
 
     } catch (error) {
 
@@ -77,9 +212,41 @@ async function startCamera() {
         cameraStatus.textContent =
             "Couldn't open the camera. Please check your browser permissions.";
 
-        startCameraButton.disabled = false;
         startCameraButton.textContent = "Try Again ♡";
+
+    } finally {
+
+        startCameraButton.disabled = false;
     }
+}
+
+
+// ZOOM SELECTOR
+
+function updateZoomButtons() {
+
+    zoom05Button.classList.toggle(
+        "active",
+        selectedZoom === "0.5"
+    );
+
+    zoom1Button.classList.toggle(
+        "active",
+        selectedZoom === "1"
+    );
+}
+
+
+async function selectZoom(value) {
+
+    if (isCapturing || isPrinting) return;
+    if (facingMode !== "environment") return;
+
+    selectedZoom = value;
+
+    updateZoomButtons();
+
+    await startCamera();
 }
 
 
@@ -87,15 +254,18 @@ async function startCamera() {
 
 async function switchCamera() {
 
-    if (isTakingPhotos) return;
+    if (isCapturing || isPrinting) return;
 
-    facingMode = facingMode === "user" ? "environment" : "user";
+    facingMode =
+        facingMode === "user"
+            ? "environment"
+            : "user";
 
     await startCamera();
 }
 
 
-// CAPTURE ONE PHOTO
+// CAPTURE PHOTO
 
 function capturePhoto() {
 
@@ -105,7 +275,7 @@ function capturePhoto() {
     const height = camera.videoHeight;
 
     if (!width || !height) {
-        throw new Error("Camera is not ready yet.");
+        throw new Error("Camera is not ready.");
     }
 
     const targetRatio = 4 / 3;
@@ -116,9 +286,12 @@ function capturePhoto() {
     let sourceHeight = height;
 
     if (width / height > targetRatio) {
+
         sourceWidth = height * targetRatio;
         sourceX = (width - sourceWidth) / 2;
+
     } else {
+
         sourceHeight = width / targetRatio;
         sourceY = (height - sourceHeight) / 2;
     }
@@ -128,8 +301,8 @@ function capturePhoto() {
 
     const context = canvas.getContext("2d");
 
-    // Mirror front camera pictures.
     if (facingMode === "user") {
+
         context.translate(canvas.width, 0);
         context.scale(-1, 1);
     }
@@ -150,27 +323,7 @@ function capturePhoto() {
 }
 
 
-// COUNTDOWN
-
-async function runCountdown() {
-
-    for (let number = 3; number >= 1; number--) {
-
-        countdown.hidden = false;
-        countdown.textContent = number;
-
-        await wait(1000);
-    }
-
-    countdown.textContent = "♡";
-
-    await wait(300);
-
-    countdown.hidden = true;
-}
-
-
-// FLASH ANIMATION
+// FLASH
 
 async function triggerFlash() {
 
@@ -180,125 +333,166 @@ async function triggerFlash() {
 
     flash.classList.add("active");
 
-    await wait(350);
+    await wait(300);
 }
 
 
-// TAKE FOUR PHOTOS
+// MANUAL PHOTO CAPTURE
 
-async function takePhotos() {
+async function takePhoto() {
 
-    if (isTakingPhotos || !cameraStream) return;
+    if (isCapturing || isPrinting || !cameraStream) return;
 
-    isTakingPhotos = true;
-
-    capturedPhotos = [];
-
+    isCapturing = true;
     takePhotosButton.disabled = true;
-    switchCameraButton.disabled = true;
-    startCameraButton.disabled = true;
-
-    resultSection.hidden = true;
 
     try {
 
-        for (let i = 0; i < 4; i++) {
+        const photo = capturePhoto();
+
+        capturedPhotos.push(photo);
+
+        const count = capturedPhotos.length;
+
+        await triggerFlash();
+
+        progressFill.style.width = `${count * 25}%`;
+
+        progressText.textContent =
+            `${count} of 4 photos taken`;
+
+        if (count < 4) {
+
+            captureButtonText.textContent =
+                `Take Photo ${count + 1} of 4`;
 
             cameraStatus.textContent =
-                `Picture ${i + 1} of 4... Get ready!`;
+                `Photo ${count} captured! Take your time for the next one ♡`;
 
-            await runCountdown();
+            takePhotosButton.disabled = false;
 
-            await triggerFlash();
+        } else {
 
-            capturedPhotos.push(capturePhoto());
+            captureButtonText.textContent =
+                "All photos captured!";
 
-            await wait(700);
+            cameraStatus.textContent =
+                "That's all four! Preparing your photo strip... ♡";
+
+            await wait(500);
+
+            await printPhotoStrip();
         }
-
-        createPhotoStrip();
-
-        resultSection.hidden = false;
-
-        cameraStatus.textContent =
-            "All four pictures captured! Your photo strip is ready ♡";
-
-        resultSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
 
     } catch (error) {
 
         console.error(error);
 
         cameraStatus.textContent =
-            "Something went wrong while taking pictures. Please try again.";
+            "Couldn't capture that photo. Please try again.";
+
+        takePhotosButton.disabled = false;
 
     } finally {
 
-        isTakingPhotos = false;
-
-        takePhotosButton.disabled = false;
-        switchCameraButton.disabled = false;
-        startCameraButton.disabled = false;
+        isCapturing = false;
     }
 }
 
 
-// CREATE THE PHOTO STRIP
+// CREATE VINTAGE STRIP
 
 function createPhotoStrip() {
 
     const context = photoStrip.getContext("2d");
 
     const stripWidth = 760;
-    const photoWidth = 660;
-    const photoHeight = 495;
+    const photoWidth = 640;
+    const photoHeight = 480;
 
-    const leftMargin = 50;
-    const topMargin = 180;
-    const photoGap = 24;
+    const leftMargin = 60;
+    const topMargin = 220;
+    const photoGap = 32;
 
     const stripHeight =
         topMargin +
         (photoHeight * 4) +
         (photoGap * 3) +
-        170;
+        250;
 
     photoStrip.width = stripWidth;
     photoStrip.height = stripHeight;
 
-    // Background
-
-    context.fillStyle = "#fffaf0";
+    context.fillStyle = "#f7f0e4";
     context.fillRect(0, 0, stripWidth, stripHeight);
 
-    // Header
+    // PAPER TEXTURE
 
-    context.fillStyle = "#765c50";
+    for (let i = 0; i < 4500; i++) {
+
+        const x = Math.random() * stripWidth;
+        const y = Math.random() * stripHeight;
+
+        context.fillStyle =
+            Math.random() > 0.5
+                ? "rgba(135, 105, 80, 0.045)"
+                : "rgba(255, 255, 255, 0.20)";
+
+        context.fillRect(x, y, 2, 2);
+    }
+
+    // HEADER
+
     context.textAlign = "center";
 
-    context.font = "42px Georgia";
-    context.fillText("A Little Photobooth ♡", stripWidth / 2, 75);
+    context.fillStyle = "#a18570";
+    context.font = "italic 23px Georgia";
 
-    context.fillStyle = "#ad9481";
-    context.font = "18px Arial";
-    context.fillText("a little moment for keeps", stripWidth / 2, 115);
+    context.fillText(
+        "a collection of little moments",
+        stripWidth / 2,
+        65
+    );
 
-    // Photos
+    context.fillStyle = "#654d41";
+    context.font = "48px Georgia";
+
+    context.fillText(
+        "Photobooth",
+        stripWidth / 2,
+        125
+    );
+
+    context.fillStyle = "#a18570";
+    context.font = "21px Georgia";
+
+    context.fillText(
+        "♡  FOUR LITTLE MEMORIES  ♡",
+        stripWidth / 2,
+        165
+    );
+
+    context.strokeStyle = "#d6c2a9";
+    context.lineWidth = 2;
+
+    context.beginPath();
+    context.moveTo(100, 185);
+    context.lineTo(660, 185);
+    context.stroke();
+
+    // FOUR PHOTOS
 
     capturedPhotos.forEach((photo, index) => {
 
         const y = topMargin + index * (photoHeight + photoGap);
 
-        context.fillStyle = "#ffffff";
+        context.fillStyle = "#fffdf8";
 
         context.fillRect(
-            leftMargin - 10,
-            y - 10,
-            photoWidth + 20,
-            photoHeight + 20
+            leftMargin - 12,
+            y - 12,
+            photoWidth + 24,
+            photoHeight + 24
         );
 
         context.drawImage(
@@ -308,40 +502,138 @@ function createPhotoStrip() {
             photoWidth,
             photoHeight
         );
+
+        context.fillStyle = "#a18570";
+        context.textAlign = "right";
+        context.font = "italic 17px Georgia";
+
+        context.fillText(
+            `0${index + 1}`,
+            leftMargin + photoWidth - 5,
+            y + photoHeight - 12
+        );
     });
 
-    // Footer
+    // FOOTER
 
-    context.fillStyle = "#87695b";
-    context.font = "28px Georgia";
+    const footerY = stripHeight - 180;
+
+    context.strokeStyle = "#d6c2a9";
+    context.lineWidth = 2;
+
+    context.beginPath();
+    context.moveTo(100, footerY);
+    context.lineTo(660, footerY);
+    context.stroke();
+
+    context.textAlign = "center";
+
+    context.fillStyle = "#765c4d";
+    context.font = "italic 32px Georgia";
 
     context.fillText(
-        "Thank you for this little moment ♡",
+        "a little moment to keep ♡",
         stripWidth / 2,
-        stripHeight - 75
+        footerY + 65
     );
 
-    context.fillStyle = "#b39b89";
-    context.font = "15px Arial";
+    context.fillStyle = "#a18570";
+    context.font = "18px Georgia";
 
     context.fillText(
-        "FOR A LITTLE MEMORY",
+        "MADE WITH LOVE",
         stripWidth / 2,
-        stripHeight - 40
+        footerY + 110
     );
+
+    context.font = "25px Georgia";
+
+    context.fillText(
+        "✳     ♡     ✳",
+        stripWidth / 2,
+        footerY + 150
+    );
+
+    // Copy the finished strip to the preview canvas too.
+
+    photoStripPreview.width = photoStrip.width;
+    photoStripPreview.height = photoStrip.height;
+
+    photoStripPreview
+        .getContext("2d")
+        .drawImage(photoStrip, 0, 0);
 }
 
 
-// DOWNLOAD PHOTO STRIP
+// PRINT ANIMATION
+
+async function printPhotoStrip() {
+
+    isPrinting = true;
+
+    createPhotoStrip();
+
+    printingSection.hidden = false;
+    resultSection.hidden = true;
+
+    printingSection.classList.remove("printing");
+
+    printerLight.classList.add("active");
+
+    printingStatus.textContent =
+        "Preparing your little strip ♡";
+
+    printingCaption.textContent =
+        "Just a little more...";
+
+    void printingSection.offsetWidth;
+
+    printingSection.classList.add("printing");
+
+    printingStatus.textContent =
+        "Printing your four little memories...";
+
+    printingCaption.textContent =
+        "Developing your little memories...";
+
+    await wait(4200);
+
+    printerLight.classList.remove("active");
+
+    printingStatus.textContent =
+        "Your photo strip is ready!";
+
+    printingCaption.textContent =
+        "Freshly printed with love ♡";
+
+    await wait(700);
+
+    printingSection.hidden = true;
+    resultSection.hidden = false;
+
+    resultSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    isPrinting = false;
+
+    takePhotosButton.disabled = false;
+}
+
+
+// DOWNLOAD
 
 function downloadPhoto() {
 
     if (!capturedPhotos.length) return;
 
-    photoStrip.toBlob(blob => {
+    photoStripPreview.toBlob(blob => {
 
         if (!blob) {
+
             alert("Couldn't prepare your photo. Please try again.");
+
             return;
         }
 
@@ -366,22 +658,28 @@ function downloadPhoto() {
 }
 
 
-// TAKE ANOTHER SET
+// RETAKE
 
 function retakePhotos() {
 
-    if (isTakingPhotos) return;
+    if (isCapturing || isPrinting) return;
 
     capturedPhotos = [];
 
+    progressFill.style.width = "0%";
+    progressText.textContent = "0 of 4 photos taken";
+
+    captureButtonText.textContent = "Take Photo 1 of 4";
+
+    cameraStatus.textContent =
+        "Ready for another set? ♡";
+
     resultSection.hidden = true;
+    printingSection.hidden = true;
 
-    photoStrip.width = 0;
-    photoStrip.height = 0;
+    printingSection.classList.remove("printing");
 
-    cameraStatus.textContent = "Ready for another set? ♡";
-
-    takePhotosButton.disabled = false;
+    takePhotosButton.disabled = !cameraStream;
 
     window.scrollTo({
         top: 0,
@@ -396,18 +694,23 @@ startCameraButton.addEventListener("click", startCamera);
 
 switchCameraButton.addEventListener("click", switchCamera);
 
-takePhotosButton.addEventListener("click", takePhotos);
+zoom05Button.addEventListener("click", () => selectZoom("0.5"));
+
+zoom1Button.addEventListener("click", () => selectZoom("1"));
+
+takePhotosButton.addEventListener("click", takePhoto);
 
 downloadButton.addEventListener("click", downloadPhoto);
 
 retakeButton.addEventListener("click", retakePhotos);
 
 
-// CLEAN UP CAMERA WHEN LEAVING
+// STOP CAMERA WHEN LEAVING
 
 window.addEventListener("pagehide", () => {
 
     if (cameraStream) {
+
         cameraStream.getTracks().forEach(track => track.stop());
     }
 

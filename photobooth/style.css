@@ -5,30 +5,36 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     min-height: 100vh;
-    background: #f8f1e7;
-    color: #604b42;
+    background: #f6eee3;
+    color: #604b40;
     font-family: "Plus Jakarta Sans", sans-serif;
-    padding: 35px 16px;
+    padding: 30px 14px;
 }
 
 .photobooth-container {
     width: 100%;
-    max-width: 520px;
+    max-width: 480px;
     margin: 0 auto;
 }
 
+/* HEADER */
+
 .page-header {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 28px;
 }
 
 .eyebrow {
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     font-weight: 700;
-    color: #a58b78;
+    color: #aa8d77;
     margin-bottom: 12px;
 }
 
@@ -39,25 +45,29 @@ h2 {
 }
 
 h1 {
-    font-size: clamp(30px, 8vw, 42px);
-    margin-bottom: 10px;
+    font-size: clamp(30px, 8vw, 40px);
+    margin-bottom: 9px;
 }
 
 .subtitle {
-    font-size: 13px;
-    color: #967f71;
+    font-size: 12px;
+    color: #987f6e;
 }
 
+/* MAIN SECTIONS */
+
 .camera-section,
-.capture-section,
+.printing-section,
 .result-section {
     background: #fffdf8;
     border: 1px solid #e9ded0;
     border-radius: 18px;
-    padding: 20px;
+    padding: 17px;
     margin-bottom: 22px;
     box-shadow: 0 8px 25px rgba(90, 65, 45, 0.05);
 }
+
+/* CAMERA */
 
 .camera-frame {
     position: relative;
@@ -73,6 +83,9 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+#camera.front-camera {
     transform: scaleX(-1);
 }
 
@@ -93,21 +106,24 @@ h1 {
 
 .camera-placeholder p {
     font-size: 12px;
+    text-align: center;
 }
 
 .camera-status {
     text-align: center;
     font-size: 11px;
     color: #9b8576;
-    margin: 15px 0;
-    line-height: 1.6;
+    margin: 13px 0 16px;
+    line-height: 1.7;
+    min-height: 18px;
 }
 
-.camera-controls,
-.result-controls {
+/* CAMERA CONTROLS */
+
+.camera-controls {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 button {
@@ -115,18 +131,20 @@ button {
     cursor: pointer;
     border: none;
     border-radius: 30px;
-    padding: 14px 18px;
+    padding: 14px 16px;
     font-size: 12px;
     font-weight: 700;
-    transition: 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
-button:active {
+button:active:not(:disabled) {
     transform: scale(0.97);
 }
 
 button:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: not-allowed;
 }
 
@@ -140,36 +158,109 @@ button:disabled {
     color: #775e50;
 }
 
-.section-heading {
-    text-align: center;
-    margin-bottom: 15px;
+/* LENS AND CAMERA SWITCH */
+
+.camera-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
-.section-heading h2 {
-    font-size: 25px;
+.zoom-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f1e9df;
+    padding: 4px;
+    border-radius: 30px;
 }
 
-.instruction {
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: center;
-    color: #9b8576;
-    margin-bottom: 18px;
+.zoom-button {
+    background: transparent;
+    color: #856b5c;
+    min-width: 55px;
+    padding: 10px 13px;
+    border-radius: 25px;
 }
 
-.countdown {
-    position: absolute;
-    inset: 0;
+.zoom-button.active {
+    background: #87695b;
+    color: white;
+}
+
+.switch-button {
+    flex: 1;
+}
+
+.switch-button span {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+/* TAKE PHOTO BUTTON */
+
+.capture-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Fraunces", serif;
-    font-size: 100px;
+    gap: 12px;
+    width: 100%;
+    min-height: 62px;
+    background: #765547;
     color: white;
-    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
-    background: rgba(0, 0, 0, 0.12);
-    z-index: 3;
+    border-radius: 15px;
+    font-size: 14px;
+    box-shadow: 0 5px 12px rgba(90, 65, 45, 0.14);
 }
+
+.capture-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    border: 2px solid white;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+.capture-hint {
+    font-size: 10px;
+    color: #a18c7e;
+    text-align: center;
+    margin-top: -3px;
+}
+
+/* PROGRESS */
+
+.progress-container {
+    margin-top: 3px;
+}
+
+.progress-track {
+    height: 5px;
+    border-radius: 10px;
+    background: #eee5d9;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #a18470;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+#progressText {
+    text-align: center;
+    font-size: 10px;
+    color: #a18c7e;
+    margin-top: 8px;
+}
+
+/* CAMERA FLASH */
 
 .flash {
     position: absolute;
@@ -181,7 +272,7 @@ button:disabled {
 }
 
 .flash.active {
-    animation: cameraFlash 0.35s ease-out;
+    animation: cameraFlash 0.3s ease-out;
 }
 
 @keyframes cameraFlash {
@@ -190,21 +281,202 @@ button:disabled {
     100% { opacity: 0; }
 }
 
+/* PRINTING */
+
+.printing-section {
+    overflow: hidden;
+    text-align: center;
+}
+
+.printer-heading {
+    margin: 5px 0 23px;
+}
+
+.printer-heading h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.printer-heading p:last-child {
+    font-size: 11px;
+    color: #a18c7e;
+}
+
+.printer {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background: #d9c9b8;
+    border: 1px solid #c8b4a1;
+    border-radius: 18px 18px 10px 10px;
+    padding: 0 15px 15px;
+    box-shadow: 0 10px 25px rgba(80, 55, 40, 0.12);
+}
+
+.printer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 5px;
+}
+
+.printer-brand {
+    color: #806958;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.printer-light {
+    width: 9px;
+    height: 9px;
+    background: #a88a71;
+    border-radius: 50%;
+}
+
+.printer-light.active {
+    background: #8b9a70;
+    box-shadow: 0 0 10px rgba(139, 154, 112, 0.8);
+    animation: printerBlink 1s infinite alternate;
+}
+
+@keyframes printerBlink {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+}
+
+.printer-slot {
+    position: relative;
+    height: 12px;
+    background: #8b7563;
+    border-radius: 5px;
+    z-index: 2;
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.printer-slot-inner {
+    width: 75%;
+    height: 2px;
+    background: #b7a18c;
+    margin: 5px auto;
+}
+
+.printer-paper-area {
+    position: relative;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+}
+
+.printed-paper {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 82%;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+}
+
+.printed-paper canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 4px 12px rgba(60, 40, 25, 0.12);
+}
+
+.printing-section.printing .printer-paper-area {
+    animation: paperAreaOpen 4s ease-in-out forwards;
+}
+
+.printing-section.printing .printed-paper {
+    animation: paperFeed 4s cubic-bezier(.25, .7, .25, 1) forwards;
+}
+
+@keyframes paperAreaOpen {
+    0% { height: 0; }
+    100% { height: 390px; }
+}
+
+@keyframes paperFeed {
+    0% {
+        transform: translate(-50%, -100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+.printer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 3px 3px;
+    color: #806958;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.printer-bottom span:first-child,
+.printer-bottom span:last-child {
+    font-size: 14px;
+}
+
+.printing-caption {
+    color: #a18c7e;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+/* RESULTS */
+
+.section-heading {
+    text-align: center;
+    margin: 5px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.instruction {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #9b8576;
+}
+
 .photo-strip-wrapper {
     display: flex;
     justify-content: center;
-    padding: 12px;
-    background: #f4eee5;
+    padding: 22px 12px;
+    background: #f3ece1;
     border-radius: 12px;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
-#photoStrip {
+#photoStripPreview {
     display: block;
     width: 100%;
-    max-width: 340px;
+    max-width: 270px;
     height: auto;
-    box-shadow: 0 5px 18px rgba(60, 40, 25, 0.12);
+    box-shadow:
+        0 4px 8px rgba(70, 50, 35, 0.12),
+        0 15px 35px rgba(70, 50, 35, 0.12);
+    transform: rotate(-0.5deg);
+}
+
+.result-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .save-note {
@@ -215,30 +487,54 @@ button:disabled {
     margin-top: 15px;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
-    font-family: "Fraunces", serif;
+    font-family: "Fraunces", Georgia, serif;
     font-size: 14px;
     color: #a58b78;
     padding: 15px 0;
 }
 
-[hidden] {
-    display: none !important;
-}
+/* MOBILE */
 
-@media (max-width: 400px) {
+@media (max-width: 380px) {
     body {
-        padding: 25px 12px;
+        padding: 22px 10px;
     }
 
     .camera-section,
-    .capture-section,
+    .printing-section,
     .result-section {
-        padding: 15px;
+        padding: 13px;
     }
 
-    .countdown {
-        font-size: 80px;
+    .capture-button {
+        min-height: 64px;
+    }
+
+    .zoom-button {
+        min-width: 49px;
+        padding: 10px;
+    }
+
+    .printer {
+        max-width: 280px;
+    }
+
+    @keyframes paperAreaOpen {
+        0% { height: 0; }
+        100% { height: 340px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
