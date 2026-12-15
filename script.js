@@ -157,3 +157,33 @@ partThreeForm.addEventListener("submit", function(event) {
 
     }
 });
+
+
+/* PART 4 PASSWORD */
+
+const partFour = document.getElementById("partFour");
+const partFourForm = document.getElementById("partFourForm");
+const partFourPassword = document.getElementById("partFourPassword");
+const partFourError = document.getElementById("partFourError");
+
+// CHANGE THIS PASSWORD
+const correctPartFourPassword = "bracelet";
+
+partFourForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (partFourPassword.value === correctPartFourPassword) {
+
+        partFour.classList.remove("locked");
+        partFour.classList.add("unlocked");
+
+        partFourError.classList.remove("show");
+        partFourPassword.value = "";
+
+    } else {
+
+        partFourError.classList.add("show");
+        partFourPassword.value = "";
+
+    }
+});

@@ -23,6 +23,8 @@ const printingStatus = document.getElementById("printingStatus");
 const printingCaption = document.getElementById("printingCaption");
 
 const resultSection = document.getElementById("resultSection");
+const layoutSection = document.getElementById("layoutSection");
+const layoutButtons = document.querySelectorAll(".layout-option");
 
 const photoStrip = document.getElementById("photoStrip");
 const photoStripPreview = document.getElementById("photoStripPreview");
@@ -33,6 +35,8 @@ const retakeButton = document.getElementById("retakePhotos");
 let cameraStream = null;
 let facingMode = "environment";
 let selectedZoom = "0.5";
+let selectedLayout = "classic";
+
 let capturedPhotos = [];
 let isPrinting = false;
 let isCapturing = false;
@@ -58,7 +62,7 @@ async function findUltraWideCamera() {
             device.kind === "videoinput"
         );
 
-        const ultraWide = cameras.find(device => {
+        return cameras.find(device => {
 
             const label = device.label.toLowerCase();
 
@@ -69,14 +73,11 @@ async function findUltraWideCamera() {
                 label.includes("0,5")
             );
 
-        });
-
-        return ultraWide || null;
+        }) || null;
 
     } catch (error) {
 
-        console.warn("Could not inspect camera devices:", error);
-
+        console.warn(error);
         return null;
     }
 }
@@ -100,9 +101,7 @@ async function startCamera() {
     try {
 
         if (cameraStream) {
-
             cameraStream.getTracks().forEach(track => track.stop());
-
             cameraStream = null;
         }
 
@@ -116,8 +115,6 @@ async function startCamera() {
         };
 
         usingFallbackCamera = false;
-
-        // Try selecting the ultrawide camera when requested.
 
         if (facingMode === "environment" && selectedZoom === "0.5") {
 
@@ -134,7 +131,6 @@ async function startCamera() {
             } else {
 
                 usingFallbackCamera = true;
-
             }
         }
 
@@ -145,8 +141,6 @@ async function startCamera() {
             );
 
         } catch (error) {
-
-            // Fall back to the regular camera if ultrawide selection fails.
 
             if (selectedZoom === "0.5" && facingMode === "environment") {
 
@@ -302,7 +296,6 @@ function capturePhoto() {
     const context = canvas.getContext("2d");
 
     if (facingMode === "user") {
-
         context.translate(canvas.width, 0);
         context.scale(-1, 1);
     }
@@ -377,11 +370,16 @@ async function takePhoto() {
                 "All photos captured!";
 
             cameraStatus.textContent =
-                "That's all four! Preparing your photo strip... ♡";
+                "All four photos are ready! Choose your favorite design ♡";
 
-            await wait(500);
+            await wait(400);
 
-            await printPhotoStrip();
+            layoutSection.hidden = false;
+
+            layoutSection.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
         }
 
     } catch (error) {
@@ -400,9 +398,9 @@ async function takePhoto() {
 }
 
 
-// CREATE VINTAGE STRIP
+// CLASSIC VINTAGE DESIGN
 
-function createPhotoStrip() {
+function createClassicPhotoStrip() {
 
     const context = photoStrip.getContext("2d");
 
@@ -433,15 +431,12 @@ function createPhotoStrip() {
         const x = Math.random() * stripWidth;
         const y = Math.random() * stripHeight;
 
-        context.fillStyle =
-            Math.random() > 0.5
-                ? "rgba(135, 105, 80, 0.045)"
-                : "rgba(255, 255, 255, 0.20)";
+        context.fillStyle = Math.random() > 0.5
+            ? "rgba(135, 105, 80, 0.045)"
+            : "rgba(255, 255, 255, 0.20)";
 
         context.fillRect(x, y, 2, 2);
     }
-
-    // HEADER
 
     context.textAlign = "center";
 
@@ -458,7 +453,7 @@ function createPhotoStrip() {
     context.font = "48px Georgia";
 
     context.fillText(
-        "Photobooth",
+        "THE STUDIO",
         stripWidth / 2,
         125
     );
@@ -479,8 +474,6 @@ function createPhotoStrip() {
     context.moveTo(100, 185);
     context.lineTo(660, 185);
     context.stroke();
-
-    // FOUR PHOTOS
 
     capturedPhotos.forEach((photo, index) => {
 
@@ -514,20 +507,15 @@ function createPhotoStrip() {
         );
     });
 
-    // FOOTER
-
     const footerY = stripHeight - 180;
 
     context.strokeStyle = "#d6c2a9";
-    context.lineWidth = 2;
-
     context.beginPath();
     context.moveTo(100, footerY);
     context.lineTo(660, footerY);
     context.stroke();
 
     context.textAlign = "center";
-
     context.fillStyle = "#765c4d";
     context.font = "italic 32px Georgia";
 
@@ -553,8 +541,590 @@ function createPhotoStrip() {
         stripWidth / 2,
         footerY + 150
     );
+}
 
-    // Copy the finished strip to the preview canvas too.
+
+// DOUBLE-STYLE STRIP CANVAS
+// Each design is ONE strip with FOUR photos.
+
+function createDoubleStrip() {
+
+    const isTheater = selectedLayout === "theater";
+    const context = photoStrip.getContext("2d");
+
+    const canvasWidth = 760;
+    const canvasHeight = isTheater ? 2490 : 1000;
+
+    const stripX = 20;
+    const stripY = 20;
+    const stripWidth = 720;
+    const stripHeight = canvasHeight - 40;
+
+    photoStrip.width = canvasWidth;
+    photoStrip.height = canvasHeight;
+
+    context.fillStyle = isTheater ? "#570b14" : "#f5eadd";
+    context.fillRect(0, 0, canvasWidth, canvasHeight);
+
+    context.fillStyle = isTheater ? "#fff8eb" : "#fff7ed";
+
+    context.fillRect(
+        stripX,
+        stripY,
+        stripWidth,
+        stripHeight
+    );
+
+    if (isTheater) {
+
+        drawTheaterStrip(
+            context,
+            stripX,
+            stripY,
+            stripWidth,
+            stripHeight,
+            40,
+            290,
+            640,
+            480,
+            14
+        );
+
+    } else {
+
+        drawExclusiveStrip(
+            context,
+            stripX,
+            stripY,
+            stripWidth,
+            stripHeight,
+            40,
+            0,
+            310,
+            232,
+            20
+        );
+    }
+}
+
+
+// THEATER SHOW DESIGN
+
+function drawTheaterStrip(
+    context,
+    x,
+    y,
+    width,
+    height,
+    photoLeft,
+    photoTop,
+    photoWidth,
+    photoHeight,
+    photoGap
+) {
+
+    const darkText = "#4b1019";
+    const gold = "#c9a987";
+
+    context.fillStyle = "#570b14";
+
+    for (const side of [x, x + width]) {
+
+        for (let sy = y + 20; sy < y + height - 20; sy += 38) {
+
+            context.beginPath();
+            context.arc(side, sy, 15, 0, Math.PI * 2);
+            context.fill();
+        }
+    }
+
+    context.strokeStyle = darkText;
+    context.lineWidth = 5;
+
+    context.strokeRect(
+        x + 17,
+        y + 10,
+        width - 34,
+        height - 20
+    );
+
+    context.strokeStyle = gold;
+    context.lineWidth = 2;
+
+    context.strokeRect(
+        x + 27,
+        y + 20,
+        width - 54,
+        height - 40
+    );
+
+    context.textAlign = "center";
+    context.fillStyle = darkText;
+    context.font = "bold 30px Georgia";
+
+    context.fillText(
+        "★ ★ ★",
+        x + width / 2,
+        y + 58
+    );
+
+    context.font = "italic bold 49px Georgia";
+
+    context.fillText(
+        "ACT ONE STUDIO",
+        x + width / 2,
+        y + 120
+    );
+
+    context.strokeStyle = gold;
+
+    context.beginPath();
+    context.moveTo(x + 35, y + 145);
+    context.lineTo(x + width - 35, y + 145);
+    context.stroke();
+
+    const infoY = y + 150;
+    const infoHeight = 110;
+    const infoX = x + 32;
+    const infoWidth = width - 64;
+    const colWidth = infoWidth / 3;
+
+    context.strokeStyle = "#8c6870";
+    context.lineWidth = 1.5;
+
+    context.strokeRect(infoX, infoY, infoWidth, infoHeight);
+
+    for (let i = 1; i < 3; i++) {
+
+        context.beginPath();
+        context.moveTo(infoX + colWidth * i, infoY);
+        context.lineTo(infoX + colWidth * i, infoY + infoHeight);
+        context.stroke();
+    }
+
+    context.beginPath();
+    context.moveTo(infoX, infoY + 43);
+    context.lineTo(infoX + infoWidth, infoY + 43);
+    context.stroke();
+
+    const headers = ["ROW", "SHOW", "DATE"];
+    const values = ["B2", "04", "OUR DAY"];
+
+    headers.forEach((label, i) => {
+
+        context.textAlign = "center";
+        context.fillStyle = darkText;
+        context.font = "19px Georgia";
+
+        context.fillText(
+            label,
+            infoX + colWidth * i + colWidth / 2,
+            infoY + 30
+        );
+
+        context.font = i === 2 ? "18px Georgia" : "bold 35px Georgia";
+
+        context.fillText(
+            values[i],
+            infoX + colWidth * i + colWidth / 2,
+            infoY + 85
+        );
+    });
+
+    capturedPhotos.forEach((photo, index) => {
+
+        const px = x + photoLeft;
+        const py = y + photoTop + index * (photoHeight + photoGap);
+
+        context.fillStyle = "#fffdf8";
+
+        context.fillRect(
+            px - 9,
+            py - 9,
+            photoWidth + 18,
+            photoHeight + 18
+        );
+
+        context.strokeStyle = "#a98270";
+        context.lineWidth = 2;
+
+        context.strokeRect(
+            px - 9,
+            py - 9,
+            photoWidth + 18,
+            photoHeight + 18
+        );
+
+        context.drawImage(
+            photo,
+            px,
+            py,
+            photoWidth,
+            photoHeight
+        );
+    });
+
+    const footerY = y + height - 170;
+
+    context.fillStyle = darkText;
+    context.font = "bold 15px Georgia";
+    context.textAlign = "center";
+
+    context.fillText(
+        "SAVE THE MOMENT  ✦  SAVE THE MOMENT  ✦  SAVE THE MOMENT",
+        x + width / 2,
+        footerY
+    );
+
+    context.strokeStyle = gold;
+
+    context.beginPath();
+    context.moveTo(x + 35, footerY + 20);
+    context.lineTo(x + width - 35, footerY + 20);
+    context.stroke();
+
+    context.font = "italic bold 43px Georgia";
+
+    context.fillText(
+        "smileeeeee",
+        x + width / 2,
+        footerY + 95
+    );
+
+    context.font = "18px Georgia";
+
+    context.fillText(
+        "♡  A LITTLE PHOTOBOOTH  ♡",
+        x + width / 2,
+        footerY + 130
+    );
+}
+
+
+// EXCLUSIVE DESIGN
+
+function drawExclusiveStrip(
+    context,
+    x,
+    y,
+    width,
+    height,
+    photoLeft,
+    photoTop,
+    photoWidth,
+    photoHeight,
+    photoGap
+) {
+
+    const ink = "#211c18";
+    const paper = "#fff7ed";
+    const muted = "#6d5b4d";
+
+    context.fillStyle = paper;
+    context.fillRect(x, y, width, height);
+
+    context.textAlign = "center";
+    context.fillStyle = ink;
+
+    // OUTER NEWSPAPER BORDER
+
+    context.strokeStyle = ink;
+    context.lineWidth = 2;
+
+    context.strokeRect(
+        x + 8,
+        y + 8,
+        width - 16,
+        height - 16
+    );
+
+    // TOP MASTHEAD LINE
+
+    context.beginPath();
+    context.moveTo(x + 25, y + 48);
+    context.lineTo(x + width - 25, y + 48);
+    context.stroke();
+
+    // SPECIAL EDITION
+
+    context.font = "18px Georgia";
+
+    context.fillText(
+        "SPECIAL EDITION",
+        x + width / 2,
+        y + 42
+    );
+
+    // SIDE PUBLICATION DETAILS
+
+    context.textAlign = "left";
+    context.font = "italic 11px Georgia";
+
+    context.fillText(
+        "PHOTOBOOTH",
+        x + 30,
+        y + 32
+    );
+
+    context.textAlign = "right";
+
+    context.fillText(
+        "SINCE 2026",
+        x + width - 30,
+        y + 32
+    );
+
+    // NEWSPAPER NAME
+
+    context.textAlign = "center";
+    context.font = "bold 43px Georgia";
+
+    context.fillText(
+        "INK & FLASH STUDIO",
+        x + width / 2,
+        y + 91
+    );
+
+    // DOUBLE DIVIDER
+
+    context.lineWidth = 2;
+
+    context.beginPath();
+    context.moveTo(x + 25, y + 105);
+    context.lineTo(x + width - 25, y + 105);
+    context.stroke();
+
+    context.lineWidth = 1;
+
+    context.beginPath();
+    context.moveTo(x + 25, y + 111);
+    context.lineTo(x + width - 25, y + 111);
+    context.stroke();
+
+    // MAIN HEADLINE
+
+    context.font = "bold 43px Georgia";
+
+    context.fillText(
+        "THE BEST MOMENTS",
+        x + width / 2,
+        y + 164
+    );
+
+    context.font = "bold 27px Georgia";
+
+    context.fillText(
+        "PRINTED IN HISTORY!",
+        x + width / 2,
+        y + 199
+    );
+
+    // HEADLINE DIVIDER
+
+    context.beginPath();
+    context.moveTo(x + 25, y + 216);
+    context.lineTo(x + width - 25, y + 216);
+    context.stroke();
+
+    // FOUR PHOTOS IN A 2 × 2 GRID
+
+    const gridX = x + photoLeft;
+    const gridY = y + 235;
+
+    const gapX = 20;
+    const gapY = 20;
+
+    const positions = [
+        [gridX, gridY],
+        [gridX + photoWidth + gapX, gridY],
+        [gridX, gridY + photoHeight + gapY],
+        [gridX + photoWidth + gapX, gridY + photoHeight + gapY]
+    ];
+
+    capturedPhotos.forEach((photo, index) => {
+
+        const [px, py] = positions[index];
+
+        // PHOTO FRAME
+
+        context.fillStyle = "#fffdf9";
+
+        context.fillRect(
+            px - 7,
+            py - 7,
+            photoWidth + 14,
+            photoHeight + 14
+        );
+
+        context.strokeStyle = ink;
+        context.lineWidth = 2;
+
+        context.strokeRect(
+            px - 7,
+            py - 7,
+            photoWidth + 14,
+            photoHeight + 14
+        );
+
+        // PHOTO
+
+        context.drawImage(
+            photo,
+            px,
+            py,
+            photoWidth,
+            photoHeight
+        );
+    });
+
+    // ARTICLE DIVIDER
+
+    const articleY = gridY + (photoHeight * 2) + gapY + 25;
+
+    context.strokeStyle = ink;
+    context.lineWidth = 1.5;
+
+    context.beginPath();
+    context.moveTo(x + 25, articleY);
+    context.lineTo(x + width - 25, articleY);
+    context.stroke();
+
+    // ARTICLE HEADLINE
+
+    context.textAlign = "left";
+    context.fillStyle = ink;
+    context.font = "bold 23px Georgia";
+
+    context.fillText(
+        "THE BIG HEADLINE",
+        x + 30,
+        articleY + 30
+    );
+
+    // TWO ARTICLE COLUMNS
+
+    context.font = "13px Georgia";
+    context.fillStyle = muted;
+
+    const leftText = [
+        "Four little moments,",
+        "four photographs, and",
+        "memories worth keeping.",
+        "",
+        "Every smile and every",
+        "little pose becomes a",
+        "part of our story."
+    ];
+
+    const rightText = [
+        "Some days may pass,",
+        "but the memories stay.",
+        "These little moments",
+        "are worth remembering",
+        "for a long, long time."
+    ];
+
+    const leftX = x + 30;
+    const rightX = x + 385;
+
+    const textStartY = articleY + 55;
+    const lineHeight = 17;
+
+    context.textAlign = "left";
+
+    leftText.forEach((line, index) => {
+
+        context.fillText(
+            line,
+            leftX,
+            textStartY + index * lineHeight
+        );
+    });
+
+    rightText.forEach((line, index) => {
+
+        context.fillText(
+            line,
+            rightX,
+            textStartY + index * lineHeight
+        );
+    });
+
+    // VERTICAL ARTICLE DIVIDER
+
+    context.strokeStyle = "#b7a697";
+    context.lineWidth = 1;
+
+    context.beginPath();
+    context.moveTo(x + 365, articleY + 42);
+    context.lineTo(x + 365, articleY + 178);
+    context.stroke();
+
+    // BARCODE
+
+    const barcodeX = x + width - 180;
+    const barcodeY = articleY + 145;
+
+    const barcodeWidths = [
+        2, 4, 2, 1, 3, 2, 5, 1, 2, 4,
+        1, 3, 2, 2, 4, 1, 3, 2, 5, 1,
+        2, 3, 1, 4, 2, 1, 3, 2, 4
+    ];
+
+    let currentX = barcodeX;
+
+    context.fillStyle = ink;
+
+    barcodeWidths.forEach((barWidth, index) => {
+
+        if (index % 2 === 0) {
+
+            context.fillRect(
+                currentX,
+                barcodeY,
+                barWidth,
+                35
+            );
+        }
+
+        currentX += barWidth + 2;
+    });
+
+    // BOTTOM NEWSPAPER LINE
+
+    context.strokeStyle = ink;
+
+    context.beginPath();
+    context.moveTo(x + 25, y + height - 35);
+    context.lineTo(x + width - 25, y + height - 35);
+    context.stroke();
+
+    context.textAlign = "center";
+    context.font = "italic 15px Georgia";
+    context.fillStyle = muted;
+
+    context.fillText(
+        "A LITTLE STORY WORTH KEEPING  ♡",
+        x + width / 2,
+        y + height - 15
+    );
+}
+
+
+// SELECT THE CORRECT DESIGN
+
+function createPhotoStrip() {
+
+    if (selectedLayout === "classic") {
+
+        createClassicPhotoStrip();
+
+    } else {
+
+        createDoubleStrip();
+    }
+
+    // COPY FINAL STRIP TO PREVIEW CANVAS
 
     photoStripPreview.width = photoStrip.width;
     photoStripPreview.height = photoStrip.height;
@@ -562,6 +1132,40 @@ function createPhotoStrip() {
     photoStripPreview
         .getContext("2d")
         .drawImage(photoStrip, 0, 0);
+}
+
+
+// CHOOSE PHOTO STRIP LAYOUT
+
+function updateLayoutButtons() {
+
+    layoutButtons.forEach(button => {
+
+        const isActive =
+            button.dataset.layout === selectedLayout;
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isActive)
+        );
+    });
+}
+
+
+async function chooseLayout(layout) {
+
+    if (capturedPhotos.length !== 4) return;
+    if (isCapturing || isPrinting) return;
+
+    selectedLayout = layout;
+
+    updateLayoutButtons();
+
+    layoutSection.hidden = true;
+
+    await printPhotoStrip();
 }
 
 
@@ -609,6 +1213,8 @@ async function printPhotoStrip() {
     await wait(700);
 
     printingSection.hidden = true;
+    printingSection.classList.remove("printing");
+
     resultSection.hidden = false;
 
     resultSection.scrollIntoView({
@@ -617,7 +1223,6 @@ async function printPhotoStrip() {
     });
 
     isPrinting = false;
-
     takePhotosButton.disabled = false;
 }
 
@@ -633,12 +1238,10 @@ function downloadPhoto() {
         if (!blob) {
 
             alert("Couldn't prepare your photo. Please try again.");
-
             return;
         }
 
         const url = URL.createObjectURL(blob);
-
         const link = document.createElement("a");
 
         link.href = url;
@@ -647,7 +1250,6 @@ function downloadPhoto() {
         document.body.appendChild(link);
 
         link.click();
-
         link.remove();
 
         setTimeout(() => {
@@ -665,6 +1267,11 @@ function retakePhotos() {
     if (isCapturing || isPrinting) return;
 
     capturedPhotos = [];
+    selectedLayout = "classic";
+
+    layoutSection.hidden = true;
+
+    updateLayoutButtons();
 
     progressFill.style.width = "0%";
     progressText.textContent = "0 of 4 photos taken";
@@ -690,6 +1297,14 @@ function retakePhotos() {
 
 // BUTTON EVENTS
 
+layoutButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+        chooseLayout(button.dataset.layout);
+    });
+
+});
+
 startCameraButton.addEventListener("click", startCamera);
 
 switchCameraButton.addEventListener("click", switchCamera);
@@ -710,7 +1325,6 @@ retakeButton.addEventListener("click", retakePhotos);
 window.addEventListener("pagehide", () => {
 
     if (cameraStream) {
-
         cameraStream.getTracks().forEach(track => track.stop());
     }
 
