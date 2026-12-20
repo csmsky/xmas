@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee6da">
+
+<title>A Letter for Aimee ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eee6da;
+    color: #51483e;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.back {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    color: #786b5d;
+    text-decoration: none;
+    font-size: 12px;
+    transition: opacity .2s;
+}
+
+.back:hover {
+    opacity: .6;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 100px 20px 40px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #998775;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.instruction {
+    font-size: 12px;
+    color: #968777;
+    margin-bottom: 65px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    position: relative;
+    width: 360px;
+    height: 250px;
+    margin: 0 auto;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 205px;
+    background: #d9c8b3;
+    border-radius: 3px;
+    box-shadow: 0 15px 30px rgba(83, 65, 45, .13);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d0bda6;
+}
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 265px;
+    left: 6%;
+    bottom: 8px;
+    background: #fffdf8;
+    padding: 35px 30px;
+    text-align: left;
+    z-index: 2;
+    transform: translateY(0);
+    clip-path: inset(68px 0 0 0);
+    transition:
+        transform 1.3s ease,
+        clip-path 1s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+
+.letter-content {
+    opacity: 0;
+    transition: opacity .7s ease;
+    transition-delay: .55s;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #403a33;
+}
+
+.letter-content p {
+    margin: 0 0 22px;
+}
+
+.letter-content .error {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+.front-left,
+.front-right,
+.front-bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.front-left {
+    background: #e6d5c0;
+    clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.front-right {
+    background: #dfccb5;
+    clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.front-bottom {
+    background: #d8c4aa;
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: #cbb69d;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .8s ease;
+    z-index: 4;
+    backface-visibility: hidden;
+}
+
+.seal {
+    position: absolute;
+    z-index: 5;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #a66f60;
+    color: #fff8ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    transition: opacity .3s ease;
+}
+
+/* OPENING */
+
+.envelope-area.opened .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.opened .letter {
+    transform: translateY(-195px);
+    clip-path: inset(0);
+    z-index: 6;
+}
+
+.envelope-area.opened .letter-content {
+    opacity: 1;
+}
+
+.envelope-area.opened .seal {
+    opacity: 0;
+}
+
+.footer {
+    margin-top: 225px;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: #998775;
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding-top: 105px;
+    }
+
+    .envelope-area {
+        width: min(340px, 90vw);
+        height: 235px;
+    }
+
+    .envelope {
+        height: 190px;
+    }
+
+    .letter {
+        height: 250px;
+        padding: 30px 24px;
+    }
+
+    .letter-content {
+        font-size: 16px;
+    }
+
+    .envelope-area.opened .letter {
+        transform: translateY(-185px);
+    }
+
+    .footer {
+        margin-top: 215px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="../index.html" class="back">
+    ← Back to countdown
+</a>
+
+<div class="container">
+
+    <div class="subtitle">A little something for you ♡</div>
+
+    <h1>A Letter for Aimee</h1>
+
+    <p class="instruction" id="instruction">
+        Click the envelope to open your letter
+    </p>
+
+    <div class="envelope-area" id="envelopeArea">
+
+        <div class="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+                <div class="letter-content">
+                    <p>Dear Aimee,</p>
+
+                    <p class="error">
+                        Error 404: Github did not properly load the requested resource.
+                    </p>
+                </div>
+            </div>
+
+            <div class="front-left"></div>
+            <div class="front-right"></div>
+            <div class="front-bottom"></div>
+            <div class="flap"></div>
+
+            <div class="seal">♡</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        A little letter, just for you.
+    </div>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelopeArea");
+const instruction = document.getElementById("instruction");
+
+envelope.addEventListener("click", function() {
+    if (envelope.classList.contains("opened")) return;
+
+    envelope.classList.add("opened");
+    instruction.textContent = "Oh... something went wrong.";
+});
+</script>
+
+</body>
+</html>

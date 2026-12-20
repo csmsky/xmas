@@ -187,3 +187,33 @@ partFourForm.addEventListener("submit", function(event) {
 
     }
 });
+
+
+/* PART 5 PASSWORD */
+
+const partFive = document.getElementById("partFive");
+const partFiveForm = document.getElementById("partFiveForm");
+const partFivePassword = document.getElementById("partFivePassword");
+const partFiveError = document.getElementById("partFiveError");
+
+// CHANGE THIS PASSWORD
+const correctPartFivePassword = "christmas";
+
+partFiveForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (partFivePassword.value === correctPartFivePassword) {
+
+        partFive.classList.remove("locked");
+        partFive.classList.add("unlocked");
+
+        partFiveError.classList.remove("show");
+        partFivePassword.value = "";
+
+    } else {
+
+        partFiveError.classList.add("show");
+        partFivePassword.value = "";
+
+    }
+});
