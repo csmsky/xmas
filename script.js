@@ -12,22 +12,23 @@ function updateCountdown() {
 
   // When Christmas arrives
 
-  if (distance <= 0) {
+  // When Christmas arrives
 
-    document.getElementById("countdown").innerHTML = `
-      <h2 style="
-        grid-column: 1 / -1;
-        font-family: Fraunces, serif;
-        font-weight: normal;
-        font-size: 30px;
-      ">
-        Merry Christmas ♡
-      </h2>
-    `;
+// When Christmas arrives
+
+if (distance <= 0) {
+
+    // Keep the timer visible at zero
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+
+    // Reveal the Christmas button
+    document.getElementById("christmasButton").hidden = false;
 
     return;
-  }
-
+}
   // Calculate remaining time
 
   const days = Math.floor(distance / 86400000);

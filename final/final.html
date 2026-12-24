@@ -1,0 +1,1442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101526">
+<title>Merry Christmas, Aimee ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101526;
+    --navy-light: #192239;
+    --cream: #f7f0e5;
+    --gold: #d9bd83;
+    --muted: #b9b8c2;
+    --pink: #e8b8bd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .75;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    width: 100%;
+    min-height: 100svh;
+    padding: 90px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(42px, 10vw, 76px);
+    line-height: 1.12;
+    color: var(--cream);
+}
+
+h2 {
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.2;
+}
+
+p {
+    line-height: 1.9;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.intro-text {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 310px;
+    margin: 22px auto 0;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 35px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.small-heart {
+    color: var(--pink);
+    font-size: 24px;
+    margin-top: 24px;
+}
+
+/* MUSIC */
+
+.music-section {
+    min-height: auto;
+    padding-top: 65px;
+    padding-bottom: 80px;
+}
+
+.music-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 26px 20px;
+    margin-top: 32px;
+    border: 1px solid rgba(217,189,131,.25);
+    border-radius: 22px;
+    background: rgba(255,255,255,.035);
+}
+
+.vinyl {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #d9bd83 0 7px, #20202a 8px 15px, transparent 16px),
+        repeating-radial-gradient(circle, #282936 0 2px, #171a25 3px 5px);
+    border: 5px solid #252735;
+    box-shadow: 0 0 25px rgba(0,0,0,.3);
+    animation: spin 7s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-card.playing .vinyl {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.music-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 12px auto 20px;
+    max-width: 290px;
+}
+
+.spotify-frame {
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* PHOTO TREE */
+
+.tree-section {
+    padding-top: 80px;
+    padding-bottom: 90px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 310px;
+    margin: 16px auto 35px;
+}
+
+.photo-tree {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.tree-star {
+    color: var(--gold);
+    font-size: 39px;
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 20px rgba(217,189,131,.5);
+}
+
+.tree-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.tree-photo {
+    width: 29%;
+    aspect-ratio: 1 / 1.08;
+    object-fit: cover;
+    border: 3px solid #e4d3ae;
+    border-radius: 5px;
+    padding: 2px;
+    background: #f7f0e5;
+    box-shadow: 0 7px 18px rgba(0,0,0,.25);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.tree-photo:hover {
+    transform: scale(1.05) rotate(0deg);
+}
+
+.tree-row:first-of-type .tree-photo {
+    width: 31%;
+}
+
+.tree-trunk {
+    width: 37px;
+    height: 38px;
+    background: linear-gradient(90deg, #704a36, #a47751, #704a36);
+    border-radius: 3px;
+    margin-top: 3px;
+}
+
+.tree-caption {
+    color: var(--gold);
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    margin-top: 28px;
+}
+
+/* LETTER */
+
+.letter-section {
+    min-height: auto;
+    padding-top: 85px;
+    padding-bottom: 100px;
+}
+
+.letter-paper {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 32px;
+    padding: 35px 25px;
+    background: #f4ecdf;
+    color: #49413b;
+    text-align: left;
+    border-radius: 3px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    position: relative;
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #c99a91;
+    font-size: 20px;
+}
+
+.letter-paper h3 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #6b5149;
+}
+
+.letter-paper p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    font-family: "Caveat", cursive;
+    font-size: 25px !important;
+    color: #9b6f67;
+    margin-top: 25px;
+}
+
+/* BOUQUET FINALE */
+
+.bouquet-section {
+    min-height: 100svh;
+    padding-top: 85px;
+    padding-bottom: 90px;
+    overflow: hidden;
+}
+
+.bouquet-wrap {
+    width: min(88vw, 360px);
+    margin: 35px auto 25px;
+    animation: bouquet-appear 2s ease both;
+}
+
+.bouquet-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,.25));
+}
+/* BOUQUET FINALE */
+
+.bouquet-section {
+    min-height: 100svh;
+    padding-top: 85px;
+    padding-bottom: 90px;
+    overflow: hidden;
+}
+
+.bouquet-wrap {
+    width: min(88vw, 360px);
+    margin: 35px auto 25px;
+    display: block;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: bouquet-appear 2s ease both;
+}
+
+.bouquet-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,.25));
+}
+
+.gift-box {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity .6s ease, transform .8s ease;
+}
+
+.gift-lid {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+}
+
+.bouquet-flowers {
+    opacity: 0;
+    transform: scale(.15);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity .7s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.bouquet-stems {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease .2s, transform .9s ease .2s;
+}
+
+.bouquet-wrap.bloomed .gift-box {
+    opacity: 0;
+    transform: scale(.75);
+    pointer-events: none;
+}
+
+.bouquet-wrap.bloomed .gift-lid {
+    transform: translate(-65px, -115px) rotate(-28deg);
+    opacity: 0;
+}
+
+.bouquet-wrap.bloomed .bouquet-flowers {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.bouquet-wrap.bloomed .bouquet-stems {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes bouquet-appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.88);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.bouquet-message {
+    font-family: "Fraunces", serif;
+    font-size: clamp(28px, 7vw, 39px);
+    line-height: 1.3;
+    color: var(--cream);
+    margin-top: 12px;
+}
+
+.bouquet-submessage {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 290px;
+    margin: 15px auto 0;
+}
+
+
+.footer {
+    color: rgba(247,240,229,.45);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 55px;
+}
+
+@media (min-width: 700px) {
+    section {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .tree-photo {
+        max-width: 112px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* FIVE LITTLE WISHES */
+
+.wishes-section {
+    min-height: 100svh;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.stockings {
+    width: 100%;
+    max-width: 430px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 28px 12px;
+    margin: 20px auto 0;
+}
+
+.stocking {
+    width: 100%;
+    max-width: 115px;
+    border: 0;
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+    transition: transform .25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stocking:nth-child(4) {
+    grid-column: 1 / 2;
+    margin-left: 55%;
+}
+
+.stocking:nth-child(5) {
+    grid-column: 2 / 3;
+    margin-left: 55%;
+}
+
+.stocking:active {
+    transform: scale(.92);
+}
+
+.stocking-art {
+    width: 100%;
+    max-width: 90px;
+    overflow: visible;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.2));
+    transition: transform .3s ease, filter .3s ease;
+}
+
+.stocking:hover .stocking-art {
+    transform: translateY(-7px) rotate(-4deg);
+    filter: drop-shadow(0 10px 16px rgba(217,189,131,.25));
+}
+
+.stocking-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.stocking-label {
+    font-family: "Fraunces", serif;
+    font-size: 14px;
+    color: var(--cream);
+}
+
+.stocking-hint {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+/* WISH POPUP */
+
+.wish-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    background: rgba(7, 10, 20, .82);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.wish-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.wish-card {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 27px 30px;
+    border-radius: 5px;
+    background: #f4ecdf;
+    color: #49413b;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(0,0,0,.4);
+    transform: translateY(20px) scale(.96);
+    transition: transform .35s ease;
+}
+
+.wish-overlay.show .wish-card {
+    transform: translateY(0) scale(1);
+}
+
+.wish-close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    border: 0;
+    background: transparent;
+    color: #76655c;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.wish-card .eyebrow {
+    color: #a47c51;
+    font-size: 9px;
+    margin-bottom: 12px;
+}
+
+.wish-heart {
+    font-size: 35px;
+    color: #bd7d83;
+    margin-bottom: 10px;
+}
+
+.wish-card h3 {
+    font-size: 30px;
+    color: #76554e;
+    margin-bottom: 17px;
+}
+
+#wishMessage {
+    font-size: 13px;
+    line-height: 2;
+    color: #62564f;
+}
+
+.wish-signature {
+    font-family: "Caveat", cursive;
+    color: #a47c75;
+    font-size: 21px;
+    margin-top: 23px;
+}
+
+.wish-done {
+    margin-top: 25px;
+    padding: 11px 28px;
+    border: 1px solid #c7a88b;
+    border-radius: 30px;
+    background: transparent;
+    color: #76554e;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.wish-done:active {
+    background: #eadccd;
+}
+
+@media (max-width: 360px) {
+    .stockings {
+        gap: 24px 5px;
+    }
+
+    .stocking-art {
+        max-width: 78px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<audio id="christmasMusic" loop>
+    <source src="music/christmas-song.mp3" type="audio/mpeg">
+</audio>
+<canvas id="fireworks"></canvas>
+
+<main>
+
+    <!-- OPENING -->
+    <section class="opening">
+        <p class="eyebrow">December 25, 2026</p>
+        <h1>Merry Christmas,<br><span class="gold">Aimee</span> ♡</h1>
+        <p class="intro-text">
+            A day to celebrate with everyone you love and
+            I hope this makes your Christmas a little more special.
+        </p>
+        <div class="small-heart">✧ ♡ ✧</div>
+        <div class="scroll-hint">SCROLL DOWN ↓</div>
+    </section>
+
+    <!-- PHOTO TREE -->
+    <section class="tree-section">
+        <p class="eyebrow">A little piece of us</p>
+        <h2>A Tree Full of<br><span class="gold">Memories</span></h2>
+        <p class="section-description">
+            Thank you for the wonderful moments and things we shared. More more to come!
+        </p>
+
+        <div class="photo-tree">
+            <div class="tree-star">★</div>
+
+            <!-- Replace or add photos using the same naming pattern -->
+            <div class="tree-row">
+                <img class="tree-photo" src="photos/1.jpg" alt="Memory 1" style="--tilt:-3deg">
+            </div>
+
+            <div class="tree-row">
+                <img class="tree-photo" src="photos/2.jpg" alt="Memory 2" style="--tilt:2deg">
+                <img class="tree-photo" src="photos/3.jpg" alt="Memory 3" style="--tilt:-2deg">
+            </div>
+
+            <div class="tree-row">
+                <img class="tree-photo" src="photos/4.jpg" alt="Memory 4" style="--tilt:-2deg">
+                <img class="tree-photo" src="photos/5.jpg" alt="Memory 5" style="--tilt:3deg">
+                <img class="tree-photo" src="photos/6.jpg" alt="Memory 6" style="--tilt:-2deg">
+            </div>
+
+            <div class="tree-row">
+                <img class="tree-photo" src="photos/7.jpg" alt="Memory 7" style="--tilt:2deg">
+                <img class="tree-photo" src="photos/8.jpg" alt="Memory 8" style="--tilt:-2deg">
+                <img class="tree-photo" src="photos/9.jpg" alt="Memory 9" style="--tilt:3deg">
+                <img class="tree-photo" src="photos/10.jpg" alt="Memory 10" style="--tilt:-3deg">
+            </div>
+
+            <div class="tree-trunk"></div>
+        </div>
+
+        <p class="tree-caption">Moments that I'll always be grateful for. ♡</p>
+    </section>
+
+    
+<!-- FIVE LITTLE WISHES -->
+<section class="wishes-section" id="wishes">
+    <p class="eyebrow">A little something for you</p>
+    <h2>My Five<br><span class="gold">Wishes for You</span></h2>
+
+    <p class="section-description">
+        Christmas is not complete without wishes and I wish you achieve everything you've worked hard for. ♡
+    </p>
+
+    <div class="stockings">
+
+        <button class="stocking" type="button" data-wish="0" aria-label="Open wish number one">
+            <span class="stocking-number">01</span>
+            <svg viewBox="0 0 100 120" class="stocking-art">
+                <path d="M25 13 H76 V27 H25 Z" fill="#e8d9c8"/>
+                <path d="M29 27 H72 V68 Q72 83 85 88 Q96 93 87 105 Q78 116 55 111 L20 105 Q8 102 15 89 L29 68 Z"
+                      fill="#a95760" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M25 13 H76 V27 H25 Z" fill="#f3e8d9" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M29 39 Q48 47 71 39" fill="none" stroke="#d9bd83" stroke-width="2" opacity=".7"/>
+                <path d="M47 66 C36 53 22 69 47 85 C72 69 58 53 47 66Z" fill="#f2d6c6"/>
+            </svg>
+            <span class="stocking-label">Happiness</span>
+        </button>
+
+        <button class="stocking" type="button" data-wish="1" aria-label="Open wish number two">
+            <span class="stocking-number">02</span>
+            <svg viewBox="0 0 100 120" class="stocking-art">
+                <path d="M25 13 H76 V27 H25 Z" fill="#e8d9c8"/>
+                <path d="M29 27 H72 V68 Q72 83 85 88 Q96 93 87 105 Q78 116 55 111 L20 105 Q8 102 15 89 L29 68 Z"
+                      fill="#b58b4f" stroke="#e8d9c8" stroke-width="2"/>
+                <path d="M25 13 H76 V27 H25 Z" fill="#f3e8d9" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M29 39 Q48 47 71 39" fill="none" stroke="#fff0d1" stroke-width="2" opacity=".7"/>
+                <path d="M50 53 L54 64 L66 64 L56 72 L60 84 L50 77 L40 84 L44 72 L34 64 L46 64Z" fill="#fff0d1"/>
+            </svg>
+            <span class="stocking-label">Dreams</span>
+        </button>
+
+        <button class="stocking" type="button" data-wish="2" aria-label="Open wish number three">
+            <span class="stocking-number">03</span>
+            <svg viewBox="0 0 100 120" class="stocking-art">
+                <path d="M25 13 H76 V27 H25 Z" fill="#e8d9c8"/>
+                <path d="M29 27 H72 V68 Q72 83 85 88 Q96 93 87 105 Q78 116 55 111 L20 105 Q8 102 15 89 L29 68 Z"
+                      fill="#647c70" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M25 13 H76 V27 H25 Z" fill="#f3e8d9" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M29 39 Q48 47 71 39" fill="none" stroke="#fff0d1" stroke-width="2" opacity=".7"/>
+                <path d="M50 54 C38 42 25 58 50 81 C75 58 62 42 50 54Z" fill="#f3e8d9"/>
+            </svg>
+            <span class="stocking-label">Good Health</span>
+        </button>
+
+        <button class="stocking" type="button" data-wish="3" aria-label="Open wish number four">
+            <span class="stocking-number">04</span>
+            <svg viewBox="0 0 100 120" class="stocking-art">
+                <path d="M25 13 H76 V27 H25 Z" fill="#e8d9c8"/>
+                <path d="M29 27 H72 V68 Q72 83 85 88 Q96 93 87 105 Q78 116 55 111 L20 105 Q8 102 15 89 L29 68 Z"
+                      fill="#8a6b83" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M25 13 H76 V27 H25 Z" fill="#f3e8d9" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M29 39 Q48 47 71 39" fill="none" stroke="#fff0d1" stroke-width="2" opacity=".7"/>
+                <path d="M50 52 L54 64 L67 64 L57 72 L61 84 L50 77 L39 84 L43 72 L33 64 L46 64Z" fill="#f3e8d9"/>
+            </svg>
+            <span class="stocking-label">Adventures</span>
+        </button>
+
+        <button class="stocking" type="button" data-wish="4" aria-label="Open wish number five">
+            <span class="stocking-number">05</span>
+            <svg viewBox="0 0 100 120" class="stocking-art">
+                <path d="M25 13 H76 V27 H25 Z" fill="#e8d9c8"/>
+                <path d="M29 27 H72 V68 Q72 83 85 88 Q96 93 87 105 Q78 116 55 111 L20 105 Q8 102 15 89 L29 68 Z"
+                      fill="#a95760" stroke="#e8d9c8" stroke-width="2"/>
+                <path d="M25 13 H76 V27 H25 Z" fill="#f3e8d9" stroke="#d9bd83" stroke-width="2"/>
+                <path d="M29 39 Q48 47 71 39" fill="none" stroke="#fff0d1" stroke-width="2" opacity=".7"/>
+                <path d="M50 54 C38 42 25 58 50 81 C75 58 62 42 50 54Z" fill="#f3e8d9"/>
+            </svg>
+            <span class="stocking-label">Love</span>
+        </button>
+
+    </div>
+
+    <p class="stocking-hint">TAP A STOCKING TO OPEN YOUR WISH ♡</p>
+
+    <!-- WISH REVEAL -->
+    <div class="wish-overlay" id="wishOverlay" aria-hidden="true">
+        <div class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+            <button class="wish-close" id="closeWish" type="button" aria-label="Close wish">×</button>
+            <p class="eyebrow">A little wish for you</p>
+            <div class="wish-heart">♡</div>
+            <h3 id="wishTitle">A wish for you</h3>
+            <p id="wishMessage"></p>
+            <p class="wish-signature">Always wishing you the best. ♡</p>
+            <button class="wish-done" id="wishDone" type="button">Close ♡</button>
+        </div>
+    </div>
+</section>
+
+
+    <!-- CHRISTMAS LETTER -->
+    <section class="letter-section">
+        <p class="eyebrow">A few words from me</p>
+        <h2>Another Letter<br><span class="gold">For my Aimee</span></h2>
+
+        <div class="letter-paper">
+            <h3>My dearest Aimee,</h3>
+
+            <p>
+                First of all, Merry Christmas! ♡
+            </p>
+
+            <p>
+                I would just like to thank you again for everything we've shared this year. One hell of a year I would say and you made it so much better, an ending so unexpected but very much thankful for. 
+            </p>
+
+            <p>
+                Looking back, I'm genuinely grateful for the memories we've
+                made and for the opportunity to get to know you. Thank you
+                for letting me be part of your days, for the time you've
+                shared with me, and for all the little things that have
+                made this year memorable.
+            </p>
+
+            <p>
+                I don't know exactly what the next year has in store for us,
+                but I hope it brings us more moments to look forward to,
+                more places to discover, more stories to tell, and more
+                reasons to be with each other. 
+            </p>
+
+            <p>
+                I just hope you enjoyed every bit of this surprise and always remember that I will love and care for you in whatever ways I can. And if my actions do not perfectly show how much I care for you, may this always be a reminder that I do.
+            </p>
+            <p>
+                I know it's very early to say but I have to be honest with myself and you that I genuinely see a future with you. 
+            </p>
+            <p>
+                Have the warmest, happiest Christmas, Aimee.
+                You deserve all the lovely things this world has to offer.
+            </p>
+
+            <p class="letter-signature">
+                With love, <br>
+                kenken ♡
+            </p>
+        </div>
+    </section>
+
+    
+<!-- FINAL BOUQUET -->
+<section class="bouquet-section">
+    <p class="eyebrow">One last little thing</p>
+
+    <button class="bouquet-wrap" id="bloomBouquet"
+        type="button"
+        aria-label="Open your Christmas gift"
+        aria-pressed="false">
+
+        <svg class="bouquet-svg" viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- BOUQUET HIDDEN INSIDE THE GIFT -->
+
+            <!-- Stems -->
+            <g class="bouquet-stems" stroke="#78916b" stroke-width="5" fill="none" stroke-linecap="round">
+                <path d="M180 335 Q150 220 75 100"/>
+                <path d="M180 335 Q205 210 280 105"/>
+                <path d="M180 335 Q175 210 180 75"/>
+                <path d="M180 335 Q115 240 125 145"/>
+                <path d="M180 335 Q245 235 235 145"/>
+            </g>
+
+            <!-- Leaves -->
+            <g class="bouquet-stems" fill="#6f8965">
+                <path d="M135 260 Q80 220 88 185 Q130 195 135 260"/>
+                <path d="M205 270 Q260 220 275 190 Q230 195 205 270"/>
+                <path d="M155 220 Q110 185 115 155 Q150 175 155 220"/>
+                <path d="M210 220 Q250 175 245 150 Q210 175 210 220"/>
+                <path d="M174 185 Q145 150 150 125 Q180 150 174 185"/>
+            </g>
+
+            <!-- FULL OVERLAPPING FLOWER ARRANGEMENT -->
+            <g class="bouquet-flowers">
+
+                <g transform="translate(180 88)">
+                    <ellipse cx="0" cy="-18" rx="17" ry="25" fill="#d98f9c"/>
+                    <ellipse cx="17" cy="-7" rx="17" ry="25" fill="#e8b0b5" transform="rotate(65 17 -7)"/>
+                    <ellipse cx="17" cy="10" rx="17" ry="25" fill="#c97889" transform="rotate(130 17 10)"/>
+                    <ellipse cx="0" cy="17" rx="17" ry="25" fill="#e7a6ad"/>
+                    <ellipse cx="-17" cy="10" rx="17" ry="25" fill="#d98f9c" transform="rotate(-130 -17 10)"/>
+                    <ellipse cx="-17" cy="-7" rx="17" ry="25" fill="#f0c0c2" transform="rotate(-65 -17 -7)"/>
+                    <circle cx="0" cy="0" r="9" fill="#b96d7c"/>
+                </g>
+
+                <g transform="translate(112 112) rotate(-12)">
+                    <ellipse cx="0" cy="-15" rx="16" ry="23" fill="#fff0e4"/>
+                    <ellipse cx="15" cy="-5" rx="16" ry="23" fill="#e9c7bc" transform="rotate(60 15 -5)"/>
+                    <ellipse cx="10" cy="13" rx="16" ry="23" fill="#f8e4d7" transform="rotate(125 10 13)"/>
+                    <ellipse cx="-10" cy="13" rx="16" ry="23" fill="#f4d9cc" transform="rotate(-125 -10 13)"/>
+                    <ellipse cx="-15" cy="-5" rx="16" ry="23" fill="#fff0e4" transform="rotate(-60 -15 -5)"/>
+                    <circle cx="0" cy="0" r="8" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(250 115) rotate(12)">
+                    <ellipse cx="0" cy="-15" rx="16" ry="23" fill="#e9b1bb"/>
+                    <ellipse cx="15" cy="-5" rx="16" ry="23" fill="#d88e9d" transform="rotate(60 15 -5)"/>
+                    <ellipse cx="10" cy="13" rx="16" ry="23" fill="#f1c7cb" transform="rotate(125 10 13)"/>
+                    <ellipse cx="-10" cy="13" rx="16" ry="23" fill="#e6aab5" transform="rotate(-125 -10 13)"/>
+                    <ellipse cx="-15" cy="-5" rx="16" ry="23" fill="#f1c7cb" transform="rotate(-60 -15 -5)"/>
+                    <circle cx="0" cy="0" r="8" fill="#c58b69"/>
+                </g>
+
+                <g transform="translate(70 155) rotate(-10)">
+                    <ellipse cx="0" cy="-14" rx="15" ry="22" fill="#e8b0b5"/>
+                    <ellipse cx="14" cy="-5" rx="15" ry="22" fill="#d98f9c" transform="rotate(60 14 -5)"/>
+                    <ellipse cx="9" cy="12" rx="15" ry="22" fill="#f0c0c2" transform="rotate(125 9 12)"/>
+                    <ellipse cx="-9" cy="12" rx="15" ry="22" fill="#c97889" transform="rotate(-125 -9 12)"/>
+                    <ellipse cx="-14" cy="-5" rx="15" ry="22" fill="#e8b0b5" transform="rotate(-60 -14 -5)"/>
+                    <circle cx="0" cy="0" r="7" fill="#bd806b"/>
+                </g>
+
+                <g transform="translate(143 150) rotate(8)">
+                    <ellipse cx="0" cy="-16" rx="17" ry="24" fill="#f8e4d7"/>
+                    <ellipse cx="16" cy="-5" rx="17" ry="24" fill="#e9c7bc" transform="rotate(60 16 -5)"/>
+                    <ellipse cx="10" cy="14" rx="17" ry="24" fill="#fff0e4" transform="rotate(125 10 14)"/>
+                    <ellipse cx="-10" cy="14" rx="17" ry="24" fill="#f4d9cc" transform="rotate(-125 -10 14)"/>
+                    <ellipse cx="-16" cy="-5" rx="17" ry="24" fill="#e8c8bd" transform="rotate(-60 -16 -5)"/>
+                    <circle cx="0" cy="0" r="8" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(215 151) rotate(-8)">
+                    <ellipse cx="0" cy="-16" rx="17" ry="24" fill="#e9b0b9"/>
+                    <ellipse cx="16" cy="-5" rx="17" ry="24" fill="#d78c9b" transform="rotate(60 16 -5)"/>
+                    <ellipse cx="10" cy="14" rx="17" ry="24" fill="#f3cbd0" transform="rotate(125 10 14)"/>
+                    <ellipse cx="-10" cy="14" rx="17" ry="24" fill="#e7aab4" transform="rotate(-125 -10 14)"/>
+                    <ellipse cx="-16" cy="-5" rx="17" ry="24" fill="#f1c7cb" transform="rotate(-60 -16 -5)"/>
+                    <circle cx="0" cy="0" r="8" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(287 157) rotate(10)">
+                    <ellipse cx="0" cy="-14" rx="15" ry="22" fill="#fff0e4"/>
+                    <ellipse cx="14" cy="-5" rx="15" ry="22" fill="#e9b1bb" transform="rotate(60 14 -5)"/>
+                    <ellipse cx="9" cy="12" rx="15" ry="22" fill="#f4d9cc" transform="rotate(125 9 12)"/>
+                    <ellipse cx="-9" cy="12" rx="15" ry="22" fill="#f8e4d7" transform="rotate(-125 -9 12)"/>
+                    <ellipse cx="-14" cy="-5" rx="15" ry="22" fill="#e8b0b5" transform="rotate(-60 -14 -5)"/>
+                    <circle cx="0" cy="0" r="7" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(105 194) rotate(-8)">
+                    <ellipse cx="0" cy="-12" rx="14" ry="19" fill="#d98f9c"/>
+                    <ellipse cx="13" cy="-4" rx="14" ry="19" fill="#f0c0c2" transform="rotate(60 13 -4)"/>
+                    <ellipse cx="8" cy="11" rx="14" ry="19" fill="#e8b0b5" transform="rotate(125 8 11)"/>
+                    <ellipse cx="-8" cy="11" rx="14" ry="19" fill="#c97889" transform="rotate(-125 -8 11)"/>
+                    <ellipse cx="-13" cy="-4" rx="14" ry="19" fill="#e8b0b5" transform="rotate(-60 -13 -4)"/>
+                    <circle cx="0" cy="0" r="7" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(173 197) rotate(8)">
+                    <ellipse cx="0" cy="-13" rx="15" ry="20" fill="#fff0e4"/>
+                    <ellipse cx="14" cy="-4" rx="15" ry="20" fill="#e9c7bc" transform="rotate(60 14 -4)"/>
+                    <ellipse cx="9" cy="12" rx="15" ry="20" fill="#f4d9cc" transform="rotate(125 9 12)"/>
+                    <ellipse cx="-9" cy="12" rx="15" ry="20" fill="#f8e4d7" transform="rotate(-125 -9 12)"/>
+                    <ellipse cx="-14" cy="-4" rx="15" ry="20" fill="#e8c8bd" transform="rotate(-60 -14 -4)"/>
+                    <circle cx="0" cy="0" r="7" fill="#c99a67"/>
+                </g>
+
+                <g transform="translate(242 196) rotate(-8)">
+                    <ellipse cx="0" cy="-13" rx="15" ry="20" fill="#e9b0b9"/>
+                    <ellipse cx="14" cy="-4" rx="15" ry="20" fill="#d78c9b" transform="rotate(60 14 -4)"/>
+                    <ellipse cx="9" cy="12" rx="15" ry="20" fill="#f3cbd0" transform="rotate(125 9 12)"/>
+                    <ellipse cx="-9" cy="12" rx="15" ry="20" fill="#e7aab4" transform="rotate(-125 -9 12)"/>
+                    <ellipse cx="-14" cy="-4" rx="15" ry="20" fill="#f1c7cb" transform="rotate(-60 -14 -4)"/>
+                    <circle cx="0" cy="0" r="7" fill="#c99a67"/>
+                </g>
+
+            </g>
+
+            <!-- Bouquet wrapping -->
+            <g class="bouquet-stems">
+                <path d="M62 205 Q180 255 298 205 L226 345 Q180 365 134 345 Z"
+                      fill="#e8d9c8" stroke="#c9b49c" stroke-width="2"/>
+
+                <path d="M62 205 Q180 275 298 205 L280 238 Q180 290 80 238 Z"
+                      fill="#f4e9dc" opacity=".8"/>
+
+                <path d="M134 345 Q180 330 226 345 L205 375 Q180 385 155 375 Z"
+                      fill="#d7c1ac"/>
+
+                <path d="M180 303 C145 275 125 298 151 318 C165 328 177 316 180 303"
+                      fill="#c58c91" stroke="#a86d76" stroke-width="2"/>
+                <path d="M180 303 C215 275 235 298 209 318 C195 328 183 316 180 303"
+                      fill="#dca6aa" stroke="#a86d76" stroke-width="2"/>
+                <path d="M180 303 L168 350 L190 350 L180 303"
+                      fill="#c58c91" stroke="#a86d76" stroke-width="2"/>
+                <circle cx="180" cy="303" r="8" fill="#e7bd9d"/>
+            </g>
+
+            <!-- GIFT BOX -->
+            <g class="gift-box">
+                <!-- Box body -->
+                <rect x="62" y="185" width="236" height="160" rx="12"
+                      fill="#a95760" stroke="#e8d9c8" stroke-width="3"/>
+
+                <!-- Vertical ribbon -->
+                <rect x="158" y="185" width="44" height="160"
+                      fill="#e8d9c8"/>
+
+                <!-- Horizontal ribbon -->
+                <rect x="62" y="245" width="236" height="42"
+                      fill="#e8d9c8"/>
+
+                <!-- Ribbon details -->
+                <path d="M158 185 V345 M180 185 V345 M202 185 V345"
+                      stroke="#d0bfa9" stroke-width="1.5" opacity=".7"/>
+
+                <!-- Small decorative stars -->
+                <path d="M105 215 L109 226 L120 230 L109 234 L105 245 L101 234 L90 230 L101 226Z"
+                      fill="#f7f0e5"/>
+                <path d="M255 300 L259 309 L268 313 L259 317 L255 326 L251 317 L242 313 L251 309Z"
+                      fill="#f7f0e5"/>
+            </g>
+
+            <!-- GIFT LID AND BOW -->
+            <g class="gift-lid">
+                <rect x="50" y="165" width="260" height="38" rx="8"
+                      fill="#c97889" stroke="#f0d9cb" stroke-width="3"/>
+
+                <rect x="158" y="165" width="44" height="38"
+                      fill="#f0d9cb"/>
+
+                <path d="M180 166 C137 112 100 144 145 177 Q163 187 180 166"
+                      fill="#e8d9c8" stroke="#c9b49c" stroke-width="2"/>
+
+                <path d="M180 166 C223 112 260 144 215 177 Q197 187 180 166"
+                      fill="#f4e9dc" stroke="#c9b49c" stroke-width="2"/>
+
+                <circle cx="180" cy="169" r="10" fill="#d9bd83"/>
+            </g>
+
+        </svg>
+    </button>
+
+    <h2 class="bouquet-message">
+        Digital Gift<br>
+        <span class="gold">for you, Aimee.</span>
+    </h2>
+
+    <p class="bouquet-submessage">
+        Closest thing to a physical gift hehe pero it still hold the same value of how much I appreciate you. ♡
+    </p>
+
+    <p class="footer">MADE WITH LOVE · CHRISTMAS 2026</p>
+</section>
+
+
+</main>
+
+<script>
+/* HIDE PHOTO SLOTS IF THE FILE DOES NOT EXIST */
+document.querySelectorAll(".tree-photo").forEach(function(photo) {
+    photo.addEventListener("error", function() {
+        photo.style.display = "none";
+    });
+});
+
+/* VINYL ANIMATION WHEN MUSIC IS PLAYING */
+const musicCard = document.getElementById("musicCard");
+
+const spotifyFrame = document.querySelector(".spotify-frame");
+
+window.addEventListener("message", function(event) {
+    if (!event.origin.includes("spotify.com")) return;
+
+    try {
+        const data = typeof event.data === "string"
+            ? JSON.parse(event.data)
+            : event.data;
+
+        if (data && data.type === "playback_update") {
+            musicCard.classList.toggle("playing", !!data.payload?.isPlaying);
+        }
+    } catch (error) {
+        // Ignore unrelated iframe messages.
+    }
+});
+
+
+/* FIVE LITTLE WISHES */
+
+const wishes = [
+    {
+        title: "Unending happiness",
+        message: "I hope you always have reasons to smile even on the days when things don't go as well as you thought. May you always find happiness in the little things and may your heart always feel light and warm, even when life starts to feel heavy."
+    },
+    {
+        title: "May your dreams come true",
+        message: "I hope all your hard work pays off and achieve everything you've ever dreamt of. May you reach the goals you've been working so hard for and to overcome the obstacles you are going to face along the way. May you never lose the drive to chase the things your heart wants. Always strive for greatness, Aimee. I'm rooting for you, always."
+    },
+    {
+        title: "Cheers for Good Health",
+        message: "I hope you always stay healthy, both physically, mentally, and spiritually. Remember to rest when you need to, take care of yourself, and never feel bad for slowing down once in a while. Your well-being matters just as much as everything you're working towards."
+    },
+    {
+        title: "More adventures ahead",
+        message: "I hope life would give you countless opportunities to explore, travel, try new things, and discover places you've always wanted to visit (bonus if with me yan HAHAHAAHAHAH :P). May you collect beautiful experiences, meet wonderful people, and create stories you'll remember for years."
+    },
+    {
+        title: "A love that feels safe",
+        message: "I hope that you always feel appreciated, loved, and cared for. I hope you will never have to question whether you are enough, because you are. I hope that the people who get to be part of your life remind you of how special you are in the biggest and simplest ways."
+    }
+];
+
+const wishOverlay = document.getElementById("wishOverlay");
+const wishTitle = document.getElementById("wishTitle");
+const wishMessage = document.getElementById("wishMessage");
+const closeWish = document.getElementById("closeWish");
+const wishDone = document.getElementById("wishDone");
+
+function openWish(index) {
+    const wish = wishes[index];
+
+    if (!wish) return;
+
+    wishTitle.textContent = wish.title;
+    wishMessage.textContent = wish.message;
+
+    wishOverlay.classList.add("show");
+    wishOverlay.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+function hideWish() {
+    wishOverlay.classList.remove("show");
+    wishOverlay.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".stocking").forEach(function(stocking) {
+    stocking.addEventListener("click", function() {
+        const index = Number(stocking.dataset.wish);
+        openWish(index);
+    });
+});
+
+closeWish.addEventListener("click", hideWish);
+wishDone.addEventListener("click", hideWish);
+
+wishOverlay.addEventListener("click", function(event) {
+    if (event.target === wishOverlay) {
+        hideWish();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && wishOverlay.classList.contains("show")) {
+        hideWish();
+    }
+});
+
+
+/* OPEN THE CHRISTMAS GIFT */
+
+const bloomBouquet = document.getElementById("bloomBouquet");
+
+bloomBouquet.addEventListener("click", function() {
+    if (bloomBouquet.classList.contains("bloomed")) return;
+
+    bloomBouquet.classList.add("bloomed");
+    bloomBouquet.setAttribute("aria-pressed", "true");
+    bloomBouquet.setAttribute("aria-label", "Your bouquet has bloomed");
+});
+
+/* CONTINUOUS FIREWORKS */
+
+/* CONTINUOUS ROCKET FIREWORKS - MOBILE OPTIMIZED */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d", { alpha: true });
+
+let width = 0;
+let height = 0;
+let rockets = [];
+let particles = [];
+
+const MAX_PARTICLES = 600;
+const MAX_ROCKETS = 5;
+
+let lastLaunch = 0;
+let launchInterval = 520;
+let lastFrame = 0;
+
+const colors = [
+    "#f6d99a",
+    "#f4b7c2",
+    "#fff0d1",
+    "#d9bd83",
+    "#e8a8ad",
+    "#ffffff",
+    "#b9d8f5",
+    "#d8b8ff"
+];
+
+/* CANVAS SIZE */
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+/* CREATE ROCKET */
+function launchRocket() {
+    if (rockets.length >= MAX_ROCKETS) return;
+
+    const startX = width * (0.12 + Math.random() * 0.76);
+    const targetX = startX + (Math.random() - 0.5) * width * 0.25;
+    const targetY = height * (0.12 + Math.random() * 0.40);
+
+    rockets.push({
+        x: startX,
+        y: height + 10,
+        previousX: startX,
+        previousY: height + 10,
+        targetX: targetX,
+        targetY: targetY,
+        speed: 5 + Math.random() * 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        trail: 0
+    });
+}
+
+/* ADD EXPLOSION PARTICLES */
+function explode(x, y, color) {
+    const amount = 38 + Math.floor(Math.random() * 17);
+
+    for (let i = 0; i < amount; i++) {
+        if (particles.length >= MAX_PARTICLES) break;
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 3.5;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.045,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            size: 1 + Math.random() * 1.5,
+            color: color
+        });
+    }
+
+    /* SMALL SECONDARY SPARKLES */
+    for (let i = 0; i < 10; i++) {
+        if (particles.length >= MAX_PARTICLES) break;
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.5 + Math.random() * 1.8;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.025,
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015,
+            size: 1,
+            color: "#fff0d1"
+        });
+    }
+}
+
+/* ROCKET ANIMATION */
+function updateRockets(delta) {
+    const movement = Math.min(delta / 16.67, 2);
+
+    rockets.forEach(function(rocket) {
+        rocket.previousX = rocket.x;
+        rocket.previousY = rocket.y;
+
+        const dx = rocket.targetX - rocket.x;
+        const dy = rocket.targetY - rocket.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        const step = rocket.speed * movement;
+
+        if (distance <= step + 2) {
+            explode(rocket.x, rocket.y, rocket.color);
+            rocket.finished = true;
+            return;
+        }
+
+        rocket.x += (dx / distance) * step;
+        rocket.y += (dy / distance) * step;
+
+        /* ROCKET TRAIL SPARKLES */
+        rocket.trail++;
+
+        if (rocket.trail % 2 === 0 && particles.length < MAX_PARTICLES) {
+            particles.push({
+                x: rocket.x + (Math.random() - 0.5) * 3,
+                y: rocket.y + Math.random() * 3,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: 0.5 + Math.random(),
+                gravity: 0.025,
+                alpha: 0.9,
+                decay: 0.045,
+                size: 1 + Math.random(),
+                color: rocket.color
+            });
+        }
+    });
+
+    rockets = rockets.filter(function(rocket) {
+        return !rocket.finished;
+    });
+}
+
+/* DRAW ROCKETS */
+function drawRockets() {
+    rockets.forEach(function(rocket) {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = rocket.color;
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+        ctx.moveTo(rocket.previousX, rocket.previousY);
+        ctx.lineTo(rocket.x, rocket.y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(rocket.x, rocket.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+
+/* UPDATE AND DRAW EXPLOSIONS */
+function updateParticles(delta) {
+    const movement = Math.min(delta / 16.67, 2);
+
+    particles.forEach(function(particle) {
+        particle.x += particle.vx * movement;
+        particle.y += particle.vy * movement;
+
+        particle.vy += particle.gravity * movement;
+        particle.vx *= Math.pow(0.985, movement);
+        particle.vy *= Math.pow(0.985, movement);
+
+        particle.alpha -= particle.decay * movement;
+
+        if (particle.alpha > 0) {
+            ctx.globalAlpha = particle.alpha;
+            ctx.fillStyle = particle.color;
+
+            ctx.beginPath();
+            ctx.arc(
+                particle.x,
+                particle.y,
+                particle.size,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+        }
+    });
+
+    particles = particles.filter(function(particle) {
+        return particle.alpha > 0;
+    });
+
+    ctx.globalAlpha = 1;
+}
+
+/* MAIN ANIMATION */
+function animateFireworks(timestamp) {
+    if (!lastFrame) lastFrame = timestamp;
+
+    const delta = Math.min(timestamp - lastFrame, 32);
+    lastFrame = timestamp;
+
+    ctx.clearRect(0, 0, width, height);
+
+    /* LAUNCH NEW ROCKETS REGULARLY */
+    if (timestamp - lastLaunch > launchInterval) {
+        launchRocket();
+        lastLaunch = timestamp;
+
+        /* Slight variation in launch timing */
+        launchInterval = 380 + Math.random() * 350;
+
+        /* Occasionally launch an extra rocket */
+        if (Math.random() > 0.55) {
+            setTimeout(function() {
+                if (rockets.length < MAX_ROCKETS) {
+                    launchRocket();
+                }
+            }, 180);
+        }
+    }
+
+    updateRockets(delta);
+    drawRockets();
+    updateParticles(delta);
+
+    requestAnimationFrame(animateFireworks);
+}
+
+/* PAUSE WHEN THE PAGE IS HIDDEN */
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        lastFrame = 0;
+    }
+});
+
+requestAnimationFrame(animateFireworks);
+
+const christmasMusic = document.getElementById("christmasMusic");
+
+christmasMusic.volume = 0.35;
+
+document.addEventListener("click", function() {
+    christmasMusic.play().catch(() => {});
+}, { once: true });
+</script>
+
+</body>
+</html>
