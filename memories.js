@@ -72,6 +72,14 @@ const memories = {
     "2026-12-17": {
         title: "Quick Sponti Coffee",
         caption: "Don't matter how short, as long as we're together."
+    },
+    "2026-12-20": {
+        title: "Early Christmas Date",
+        caption: "First Chirstmas with youu :>"
+    },
+    "2026-12-21": {
+        title: "Night Date",
+        caption: "Chill date before uwi Tagkawayan :(("
     }
 };
 
